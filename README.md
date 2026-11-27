@@ -6,15 +6,15 @@ A static portfolio with English, French, and Chinese navigation. The categories 
 
 ## Published projects
 
-| Project | Entry point | Source deliverable |
-| --- | --- | --- |
-| AML Detection Platform Model | [`projects/aml/`](projects/aml/index.html) | Static application with five business models, 42 rule groups and 68 source sub-rules |
-| Securities Market Insider Trading Risk Assessment Model | [`projects/insider-trading/`](projects/insider-trading/index.html) | Standalone research presentation distinguishing report content from the fictional interactive case |
-| Police Academy Big Data Practical Training Platform | [`projects/police-academy/`](projects/police-academy/index.html) | Finalized trilingual solution-design case study under Solution Consulting |
-| Pharmacy Transaction Revenue Prediction (Machine Learning) | [Original notebook](https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb) | Public English notebook: 62,139 pharmacy sales records; linear regression and random forest; per-transaction revenue prediction with known units sold |
-| Hotel Booking Cancellation Prediction | [Complete notebook](https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb) | Team project with 87,229 cleaned bookings. Logan's contribution covers model comparison, chronological cross-validation and error analysis. The team's final ensemble has test ROC-AUC 0.804 |
-| Stock Quotes & Technical Analysis | [Open project](Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html) | Standalone HTML in `Stock Quantitative_Tools/` |
-| Oversold Reversal Stock Screener | [Open project](Stock%20Quantitative_Tools/%E8%B6%85%E8%B7%8C%E5%8F%8D%E5%BC%B9%E7%9F%AD%E7%BA%BF%E9%80%89%E8%82%A1%E5%99%A8.html) | Standalone HTML in `Stock Quantitative_Tools/` |
+| Category | Project | Entry point | Source deliverable |
+| --- | --- | --- | --- |
+| AML Analytics | AML Detection Platform Model | [`projects/aml/`](projects/aml/index.html) | Static application with five business models, 42 rule groups and 68 source sub-rules |
+| AML Analytics | Securities Market Insider Trading Risk Assessment Model | [`projects/insider-trading/`](projects/insider-trading/index.html) | Standalone research presentation distinguishing report content from the fictional interactive case |
+| Solution Consulting | Police Academy Big Data Practical Training Platform | [`projects/police-academy/`](projects/police-academy/index.html) | Finalized trilingual solution-design case study under Solution Consulting |
+| Statistical & Machine Learning | Pharmacy Transaction Revenue Prediction (Machine Learning) | [Original notebook](https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb) | Public English notebook: 62,139 pharmacy sales records; linear regression and random forest; per-transaction revenue prediction with known units sold |
+| Statistical & Machine Learning | Hotel Booking Cancellation Prediction | [Complete notebook](https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb) | Team project with 87,229 cleaned bookings. Logan's contribution covers model comparison, chronological cross-validation and error analysis. The team's final ensemble has test ROC-AUC 0.804 |
+| Quantitative Investing | Stock Quotes & Technical Analysis | [Open project](Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html) | Standalone HTML in `Stock Quantitative_Tools/` |
+| Quantitative Investing | Oversold Reversal Stock Screener | [Open project](Stock%20Quantitative_Tools/%E8%B6%85%E8%B7%8C%E5%8F%8D%E5%BC%B9%E7%9F%AD%E7%BA%BF%E9%80%89%E8%82%A1%E5%99%A8.html) | Standalone HTML in `Stock Quantitative_Tools/` |
 
 The AML application uses synthetic demonstration data, retains original rule thresholds and model scores, and explicitly identifies unresolved rules. CSV imports are processed locally in the visitor's browser. The insider trading project distinguishes its research report from its fictional interactive case.
 
