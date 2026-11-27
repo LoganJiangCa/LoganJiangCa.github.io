@@ -486,14 +486,23 @@
             fr: "Une démarche rigoureuse, de l’exploration des données et des variables jusqu’à la création, l’évaluation et l’interprétation des modèles.",
           },
           topics: {
-            "zh-CN": ["药房交易收入预测（机器学习）"],
-            en: ["Pharmacy Transaction Revenue Prediction (Machine Learning)"],
-            fr: ["Prédiction des revenus des transactions en pharmacie (apprentissage automatique)"],
+            "zh-CN": ["药房交易收入预测（机器学习）", "酒店预订取消预测"],
+            en: ["Pharmacy Transaction Revenue Prediction (Machine Learning)", "Hotel Booking Cancellation Prediction"],
+            fr: ["Prédiction des revenus des transactions en pharmacie (apprentissage automatique)", "Prédiction des annulations de réservations hôtelières"],
           },
           projectDescriptions: {
-            "zh-CN": ["在已知销量的前提下，基于62,139条药房销售交易记录，使用门店规模、药房类型、产品标准成本、标价与销量预测单笔交易收入；比较线性回归与随机森林，并通过训练／测试集评估模型表现。查看原始英文Notebook及图表结果。"],
-            en: ["Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results."],
-            fr: ["À partir de 62 139 transactions de vente en pharmacie, prédire le revenu par transaction selon la taille du magasin, le type de pharmacie, le coût standard du produit, le prix catalogue et la quantité vendue, en supposant cette quantité déjà connue. Comparer la régression linéaire et la forêt aléatoire, puis évaluer les modèles sur les ensembles d’entraînement et de test. Consulter le notebook d’origine en anglais, ses graphiques et ses résultats."],
+            "zh-CN": [
+              "在已知销量的前提下，基于62,139条药房销售交易记录，使用门店规模、药房类型、产品标准成本、标价与销量预测单笔交易收入；比较线性回归与随机森林，并通过训练／测试集评估模型表现。查看原始英文Notebook及图表结果。",
+              "基于87,229条清洗后的酒店预订记录开展团队预测项目。我主要负责模型比较、按时间顺序的五折交叉验证与误差分析，评估8种算法、24种模型与特征组合，并分析特征重要性、误报和漏报。团队最终集成模型的测试集ROC-AUC为0.804。点击查看完整英文Notebook、代码、图表与结果。",
+            ],
+            en: [
+              "Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.",
+              "A team project using 87,229 cleaned hotel bookings. My contribution focused on comparing eight algorithms across 24 model–feature combinations with five chronological validation folds, plus feature importance and analysis of false positives and false negatives. The team's final ensemble achieved a test ROC-AUC of 0.804. Open the complete English notebook for code, charts and results.",
+            ],
+            fr: [
+              "À partir de 62 139 transactions de vente en pharmacie, prédire le revenu par transaction selon la taille du magasin, le type de pharmacie, le coût standard du produit, le prix catalogue et la quantité vendue, en supposant cette quantité déjà connue. Comparer la régression linéaire et la forêt aléatoire, puis évaluer les modèles sur les ensembles d’entraînement et de test. Consulter le notebook d’origine en anglais, ses graphiques et ses résultats.",
+              "Un projet d’équipe portant sur 87 229 réservations hôtelières après nettoyage. Ma contribution porte sur la comparaison de huit algorithmes et de 24 combinaisons de modèles et de variables avec cinq plis chronologiques, ainsi que sur l’importance des variables et l’analyse des faux positifs et des faux négatifs. L’ensemble final de l’équipe atteint une ROC-AUC de 0,804 sur le jeu de test. Consulter le notebook complet en anglais, son code, ses graphiques et ses résultats.",
+            ],
           },
         },
         quant: {
@@ -540,6 +549,7 @@
         ],
         ml: [
           "https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb",
+          "https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb",
         ],
         quant: [
           "Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html",
