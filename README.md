@@ -16,20 +16,41 @@ A static portfolio with English, French, and Chinese navigation. The categories 
 | Quantitative Investing | Stock Quotes & Technical Analysis | [Open project](Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html) | Standalone HTML in `Stock Quantitative_Tools/` |
 | Quantitative Investing | Oversold Reversal Stock Screener | [Open project](Stock%20Quantitative_Tools/%E8%B6%85%E8%B7%8C%E5%8F%8D%E5%BC%B9%E7%9F%AD%E7%BA%BF%E9%80%89%E8%82%A1%E5%99%A8.html) | Standalone HTML in `Stock Quantitative_Tools/` |
 
-The AML application uses synthetic demonstration data, retains original rule thresholds and model scores, and explicitly identifies unresolved rules. CSV imports are processed locally in the visitor's browser. The insider trading project distinguishes its research report from its fictional interactive case.
+## Project notes
 
-The published projects preserve their original analysis logic and source parameters while providing translated interfaces. Development environments, browser profiles, caches, and private working files are excluded from these project folders.
+### AML and financial crime
 
-The Police Academy project is the first entry in Solution Consulting. Its English, French and Chinese cards open the corresponding project language. The case study covers the author’s contribution, delivered results, information-laboratory architecture, five modules, two parallel teaching workflows, and hardware/floor plans. Only final static pages and assets are published; the original Word document and local editing material are excluded.
+- **AML application.** Uses synthetic demonstration data, preserves original rule thresholds and model scores, and identifies unresolved rules.
+- **CSV processing.** Imported data is processed locally in the visitor's browser.
+- **Insider trading.** The project clearly identifies its research report and fictional interactive case.
 
-The hotel project is the second entry in Statistical & Machine Learning. Its English, French and Chinese cards open the complete English notebook. The right-hand panel shows **My contribution**, covering Logan's work in Sections 12–14 of the final notebook.
+### Police Academy training platform
 
-- Compared 8 algorithms across 24 combinations of models and features.
-- Used 5 expanding-window folds, refitting preprocessing within each training fold and assessing ROC-AUC, F1 and Brier scores.
-- Calculated permutation importance and analysed false positives, false negatives and confident errors by hotel and market segment.
-- Compared error overlap and shortlisted 4 models for subsequent tuning.
+- **Portfolio entry.** The first project in Solution Consulting.
+- **Languages.** English, French and Chinese cards open the corresponding project language.
+- **Case study.** Covers the author's contribution, delivered results, laboratory architecture, five modules, two parallel teaching workflows, and hardware and floor plans.
+- **Published material.** Final static pages and assets are included. The original Word document and local editing material are excluded.
 
-Categories containing one project keep the 01/01 indicator and hide unavailable navigation controls. The two-project categories retain horizontal carousel navigation. Unpublished placeholders are removed from every category.
+### Hotel booking cancellation prediction
+
+- **Portfolio entry.** The second project in Statistical & Machine Learning.
+- **Notebook access.** English, French and Chinese cards open the complete English notebook.
+
+The right-hand **My contribution** panel describes Logan's work in Sections 12–14 of the final notebook.
+
+- **Model comparison.** Compared 8 algorithms across 24 combinations of models and features.
+- **Validation.** Used 5 expanding-window folds, refitting preprocessing within each training fold and assessing ROC-AUC, F1 and Brier scores.
+- **Interpretation and error analysis.** Calculated permutation importance and analysed false positives, false negatives and confident errors by hotel and market segment.
+- **Model selection.** Compared error overlap and shortlisted 4 models for subsequent tuning.
+
+## Presentation and navigation
+
+- **Areas of work.** Clients Served, Industry Focus and Analytical Focus appear below the section heading, followed by the category selectors and project gallery.
+- **Analysis and translations.** Published projects preserve their original analysis logic and source parameters while providing translated interfaces.
+- **Project files.** Development environments, browser profiles, caches and private working files are excluded.
+- **Single-project categories.** Show the 01/01 indicator and hide unavailable navigation controls.
+- **Two-project categories.** Use horizontal carousel navigation.
+- **Project availability.** Only published work is displayed, with unpublished placeholders removed.
 
 ## Preview and deployment
 
