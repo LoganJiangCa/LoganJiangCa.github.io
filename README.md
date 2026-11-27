@@ -22,6 +22,13 @@ The published projects preserve their original analysis logic and source paramet
 
 The Police Academy project is the first entry in Solution Consulting. Its English, French and Chinese cards open the corresponding project language. The case study covers the author’s contribution, delivered results, information-laboratory architecture, five modules, two parallel teaching workflows, and hardware/floor plans. Only final static pages and assets are published; the original Word document and local editing material are excluded.
 
+The hotel project is the second entry in Statistical & Machine Learning. Its English, French and Chinese cards open the complete English notebook. The right-hand panel shows **My contribution**, covering Logan's work in Sections 12–14 of the final notebook.
+
+- Compared 8 algorithms across 24 combinations of models and features.
+- Used 5 expanding-window folds, refitting preprocessing within each training fold and assessing ROC-AUC, F1 and Brier scores.
+- Calculated permutation importance and analysed false positives, false negatives and confident errors by hotel and market segment.
+- Compared error overlap and shortlisted 4 models for subsequent tuning.
+
 Categories containing one project keep the 01/01 indicator and hide unavailable navigation controls. The two-project categories retain horizontal carousel navigation. Unpublished placeholders are removed from every category.
 
 ## Preview and deployment
