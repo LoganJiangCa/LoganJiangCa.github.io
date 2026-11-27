@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261111-profile-subtitle" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261127-project-contributions" />
   </head>
   <body>
     <header class="topbar">
@@ -185,9 +185,10 @@
               </button>
             </div>
             <div id="project-detail" class="project-detail" aria-live="polite" aria-atomic="true">
-              <span class="micro-label" data-i18n="projectDetailLabel">About this project</span>
+              <span id="project-detail-label" class="micro-label" data-i18n="projectDetailLabel">About this project</span>
               <h4 id="project-detail-title">Anti-Money Laundering Detection Platform Model</h4>
               <p id="project-detail-description">Demonstrates underground-banking transaction monitoring with synthetic data: five business models, 42 rule groups and 68 original subrules. Supports English, French and Chinese. Click to view model parameters. The model is in production at a state-owned commercial bank in a Chinese city.</p>
+              <ul id="project-contributions" class="project-contributions" hidden></ul>
             </div>
           </div>
         </div>
@@ -234,6 +235,8 @@
       const projectCardTrack = document.querySelector("#project-card-track");
       const projectDetailTitle = document.querySelector("#project-detail-title");
       const projectDetailDescription = document.querySelector("#project-detail-description");
+      const projectDetailLabel = document.querySelector("#project-detail-label");
+      const projectContributions = document.querySelector("#project-contributions");
       const carouselCurrent = document.querySelector("#carousel-current");
       const carouselTotal = document.querySelector("#carousel-total");
       const carouselTrack = document.querySelector("#carousel-track");
@@ -285,6 +288,7 @@
           openProject: "打开作品",
           published: "已发布",
           projectDetailLabel: "作品说明",
+          contributionLabel: "我的贡献",
           detailNote: "持续记录研究与实践，更多作品陆续更新",
           comingSoon: "即将上线",
           detailDescriptionAml: "面向银行与证券监管场景，展示反洗钱交易监测与证券市场内幕交易风险研判模型。项目页面提供英、法、中三语界面，并区分项目方法与演示数据。",
@@ -342,6 +346,7 @@
           openProject: "Open project",
           published: "Published",
           projectDetailLabel: "About this project",
+          contributionLabel: "My contribution",
           detailNote: "An evolving collection of research and practice",
           comingSoon: "Coming soon",
           detailDescriptionAml: "Explore AML transaction monitoring and insider trading risk assessment for banking and securities regulation. The project pages offer English, French and Chinese interfaces and distinguish project methods from demonstration data.",
@@ -399,6 +404,7 @@
           openProject: "Voir le projet",
           published: "Publié",
           projectDetailLabel: "À propos du projet",
+          contributionLabel: "Ma contribution",
           detailNote: "Une collection évolutive de recherches et de réalisations",
           comingSoon: "Bientôt disponible",
           detailDescriptionAml: "Découvrez la surveillance des transactions en LBC et l’évaluation du risque d’opérations d’initiés pour les banques et la réglementation des marchés. Les projets proposent des interfaces en anglais, français et chinois et distinguent les méthodes des données de démonstration.",
@@ -493,16 +499,38 @@
           projectDescriptions: {
             "zh-CN": [
               "在已知销量的前提下，基于62,139条药房销售交易记录，使用门店规模、药房类型、产品标准成本、标价与销量预测单笔交易收入；比较线性回归与随机森林，并通过训练／测试集评估模型表现。查看原始英文Notebook及图表结果。",
-              "基于87,229条清洗后的酒店预订记录开展团队预测项目。我主要负责模型比较、按时间顺序的五折交叉验证与误差分析，评估8种算法、24种模型与特征组合，并分析特征重要性、误报和漏报。团队最终集成模型的测试集ROC-AUC为0.804。点击查看完整英文Notebook、代码、图表与结果。",
+              "我负责模型比较、验证与误差分析，对应最终 Notebook 第12–14节。",
             ],
             en: [
               "Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.",
-              "A team project using 87,229 cleaned hotel bookings. My contribution focused on comparing eight algorithms across 24 model–feature combinations with five chronological validation folds, plus feature importance and analysis of false positives and false negatives. The team's final ensemble achieved a test ROC-AUC of 0.804. Open the complete English notebook for code, charts and results.",
+              "My role covered model comparison, validation and error analysis in Sections 12–14 of the final notebook.",
             ],
             fr: [
               "À partir de 62 139 transactions de vente en pharmacie, prédire le revenu par transaction selon la taille du magasin, le type de pharmacie, le coût standard du produit, le prix catalogue et la quantité vendue, en supposant cette quantité déjà connue. Comparer la régression linéaire et la forêt aléatoire, puis évaluer les modèles sur les ensembles d’entraînement et de test. Consulter le notebook d’origine en anglais, ses graphiques et ses résultats.",
-              "Un projet d’équipe portant sur 87 229 réservations hôtelières après nettoyage. Ma contribution porte sur la comparaison de huit algorithmes et de 24 combinaisons de modèles et de variables avec cinq plis chronologiques, ainsi que sur l’importance des variables et l’analyse des faux positifs et des faux négatifs. L’ensemble final de l’équipe atteint une ROC-AUC de 0,804 sur le jeu de test. Consulter le notebook complet en anglais, son code, ses graphiques et ses résultats.",
+              "Mon rôle couvre la comparaison des modèles, la validation et l’analyse des erreurs dans les sections 12–14 du notebook final.",
             ],
+          },
+          projectContributions: {
+            1: {
+              "zh-CN": [
+                "比较8种算法、24种模型与特征组合。",
+                "采用五折扩展窗口交叉验证，在每个训练折内拟合预处理，并评估ROC-AUC、F1和Brier分数。",
+                "计算置换特征重要性，按酒店和市场细分分析误报、漏报及高置信度错误。",
+                "比较模型错误重叠，筛选4个候选模型用于后续调优。",
+              ],
+              en: [
+                "Compared 8 algorithms across 24 combinations of models and features.",
+                "Used 5 expanding-window folds, refitting preprocessing within each training fold and assessing ROC-AUC, F1 and Brier scores.",
+                "Calculated permutation importance and analysed false positives, false negatives and confident errors by hotel and market segment.",
+                "Compared error overlap and shortlisted 4 models for subsequent tuning.",
+              ],
+              fr: [
+                "Comparaison de 8 algorithmes et de 24 combinaisons de modèles et de variables.",
+                "Validation croisée à 5 plis avec fenêtre croissante, ajustement du prétraitement dans chaque pli d’entraînement et évaluation par ROC-AUC, F1 et score de Brier.",
+                "Calcul de l’importance par permutation et analyse des faux positifs, des faux négatifs et des erreurs à forte confiance par hôtel et segment de marché.",
+                "Comparaison du chevauchement des erreurs et sélection de 4 modèles pour le réglage ultérieur.",
+              ],
+            },
           },
         },
         quant: {
@@ -727,6 +755,16 @@
         projectCardWindow.setAttribute("aria-label", singleProject ? languages[currentLanguage].singleProjectGallery : languages[currentLanguage].projectGallery);
         projectDetailTitle.textContent = topics[currentProject];
         projectDetailDescription.textContent = category.projectDescriptions[currentLanguage][currentProject];
+        const contributions = category.projectContributions?.[currentProject]?.[currentLanguage] || [];
+        projectDetailLabel.textContent = contributions.length
+          ? languages[currentLanguage].contributionLabel
+          : languages[currentLanguage].projectDetailLabel;
+        projectContributions.hidden = contributions.length === 0;
+        projectContributions.replaceChildren(...contributions.map((text) => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          return item;
+        }));
         projectCardTrack.querySelectorAll(".project-slide").forEach((slide) => {
           const active = Number(slide.dataset.projectIndex) === currentProject && slide.dataset.clone !== "true";
           slide.setAttribute("aria-hidden", String(!active));
