@@ -45,7 +45,7 @@ The right-hand **My contribution** panel describes Logan's work in Sections 12â€
 
 ## Presentation and navigation
 
-- **Areas of work.** Clients Served, Industry Focus and Analytical Focus appear below the section heading, followed by the category selectors and project gallery.
+- **Areas of work.** Category selectors and the project gallery appear first. Clients Served, Industry Focus and Analytical Focus follow the complete Areas of work section.
 - **Analysis and translations.** Published projects preserve their original analysis logic and source parameters while providing translated interfaces.
 - **Project files.** Development environments, browser profiles, caches and private working files are excluded.
 - **Single-project categories.** Show the 01/01 indicator and hide unavailable navigation controls.
