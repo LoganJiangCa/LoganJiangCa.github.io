@@ -166,7 +166,6 @@
               <span id="project-detail-label" class="micro-label" data-i18n="projectDetailLabel">About this project</span>
               <h4 id="project-detail-title">Pharmacy Transaction Revenue Prediction (Machine Learning)</h4>
               <p id="project-detail-description">Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.</p>
-              <a id="project-notebook" class="notebook-link" data-i18n="viewNotebook" href="https://github.com/LoganJiangCa/Insy684-Mlops-Project/blob/main/notebooks/hotel_cancellation_prediction_MLflow.ipynb" hidden>View the MLflow notebook</a>
               <ul id="project-contributions" class="project-contributions" hidden></ul>
             </div>
           </div>
@@ -236,7 +235,6 @@
       const projectDetailTitle = document.querySelector("#project-detail-title");
       const projectDetailDescription = document.querySelector("#project-detail-description");
       const projectDetailLabel = document.querySelector("#project-detail-label");
-      const projectNotebook = document.querySelector("#project-notebook");
       const projectContributions = document.querySelector("#project-contributions");
       const carouselCurrent = document.querySelector("#carousel-current");
       const carouselTotal = document.querySelector("#carousel-total");
@@ -287,7 +285,6 @@
           previousProject: "上一张作品",
           nextProject: "下一张作品",
           openProject: "打开作品",
-          viewNotebook: "查看 MLflow 分析 Notebook",
           published: "已发布",
           projectDetailLabel: "作品说明",
           contributionLabel: "我的贡献",
@@ -345,7 +342,6 @@
           previousProject: "Previous project card",
           nextProject: "Next project card",
           openProject: "Open project",
-          viewNotebook: "View the MLflow notebook",
           published: "Published",
           projectDetailLabel: "About this project",
           contributionLabel: "My contribution",
@@ -403,7 +399,6 @@
           previousProject: "Carte précédente",
           nextProject: "Carte suivante",
           openProject: "Voir le projet",
-          viewNotebook: "Consulter le notebook MLflow",
           published: "Publié",
           projectDetailLabel: "À propos du projet",
           contributionLabel: "Ma contribution",
@@ -571,7 +566,6 @@
         },
       };
 
-      const hotelProjectUrl = "https://hotel-booking-risk-logan.creamyarrow4.chatgpt.site/";
       const projectDestinations = {
         aml: [
           "projects/aml/index.html",
@@ -583,7 +577,7 @@
         ],
         ml: [
           "https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb",
-          hotelProjectUrl,
+          "https://hotel-booking-risk-logan.creamyarrow4.chatgpt.site/",
         ],
         quant: [
           "Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html",
@@ -721,7 +715,6 @@
         projectCardWindow.setAttribute("aria-label", singleProject ? languages[currentLanguage].singleProjectGallery : languages[currentLanguage].projectGallery);
         projectDetailTitle.textContent = topics[currentProject];
         projectDetailDescription.textContent = category.projectDescriptions[currentLanguage][currentProject];
-        projectNotebook.hidden = projectDestinations[currentCategory][currentProject] !== hotelProjectUrl;
         const contributions = category.projectContributions?.[currentProject]?.[currentLanguage] || [];
         projectDetailLabel.textContent = contributions.length
           ? languages[currentLanguage].contributionLabel

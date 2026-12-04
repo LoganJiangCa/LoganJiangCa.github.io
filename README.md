@@ -2,7 +2,7 @@
 
 Live site: https://loganjiangca.github.io/
 
-A static portfolio with English, French, and Chinese navigation. The categories are ordered **01 Data Analysis & Machine Learning → 02 AML Analytics → 03 Solution Consulting → 04 Quantitative Investing**. Only published work is listed: three AML projects, one consulting project, two machine-learning projects, and two quantitative tools. The six projects hosted on GitHub Pages default to English and offer French and Chinese. The AML graph screening project and Police Academy case study also follow the language selected on the portfolio homepage. The pharmacy card opens the original analysis notebook. The hotel card opens the interactive cancellation-risk project, with a separate link to the MLflow analysis notebook.
+A static portfolio with English, French, and Chinese navigation. The categories are ordered **01 Data Analysis & Machine Learning → 02 AML Analytics → 03 Solution Consulting → 04 Quantitative Investing**. Only published work is listed: three AML projects, one consulting project, two machine-learning projects, and two quantitative tools. The six projects hosted on GitHub Pages default to English and offer French and Chinese. The AML graph screening project and Police Academy case study also follow the language selected on the portfolio homepage. The pharmacy card opens the original analysis notebook. The hotel card opens the interactive cancellation-risk project.
 
 ## Published projects
 
@@ -35,7 +35,7 @@ A static portfolio with English, French, and Chinese navigation. The categories 
 ### Hotel booking cancellation prediction
 
 - **Portfolio entry.** The second project in Data Analysis & Machine Learning.
-- **Notebook access.** The hotel card opens the interactive site. A dedicated button in the project details opens the MLflow analysis notebook.
+- **Notebook access.** The hotel card opens the interactive site. The button at the top of the hotel project page opens the MLflow analysis notebook.
 
 The right-hand **My contribution** panel describes Logan's work in Sections 12–14 of the final notebook.
 

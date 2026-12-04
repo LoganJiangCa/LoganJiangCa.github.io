@@ -235,8 +235,6 @@ article.project-card .project-card-action { background: #f3f2ec; color: var(--mu
 .project-detail .micro-label { color: var(--detail-accent); line-height: 1.8; }
 .project-detail h4 { margin: 22px 0 20px; font-size: clamp(1.2rem, 1.65vw, 1.6rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.5; overflow-wrap: anywhere; }
 .project-detail p { margin: 0; color: #535e59; font-size: .91rem; line-height: 1.95; overflow-wrap: anywhere; }
-.notebook-link:not([hidden]) { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; margin-top: 16px; padding: 12px 22px; border-radius: 14px; background: var(--detail-accent); color: #fff; font-weight: 700; line-height: 1.4; text-align: center; }
-.notebook-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .project-contributions { margin: 16px 0 0; padding-left: 1.2rem; color: #535e59; font-size: .91rem; line-height: 1.8; overflow-wrap: anywhere; }
 .project-contributions li + li { margin-top: 10px; }
 .detail-controls { display: flex; grid-column: 2; grid-row: 2; align-items: center; justify-content: center; gap: 14px; padding-inline: 0; }
