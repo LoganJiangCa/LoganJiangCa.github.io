@@ -225,6 +225,8 @@ article.project-card { cursor: default; }
 .project-card-status { flex-shrink: 0; color: var(--muted); }
 .project-card-preview { display: block; width: 100%; aspect-ratio: 16 / 9; flex: 0 0 auto; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; background: #fbfbf9; }
 .project-card[href="projects/hotel-booking/"] .project-card-preview { aspect-ratio: 1717 / 740; }
+.project-card[href^="projects/insider-trading/"] .project-card-preview { aspect-ratio: 1876 / 928; }
+.project-card[href^="projects/police-academy/"] .project-card-preview { aspect-ratio: 1579 / 555; }
 .project-card-title { position: relative; min-height: 2.8em; margin: 18px 0; font-size: clamp(1.1rem, 1.55vw, 1.4rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.4; }
 .project-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 13px; border-top: 1px solid var(--line); }
 .project-card-footer > .project-card-status { display: inline-flex; align-items: center; gap: 6px; }
