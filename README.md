@@ -2,7 +2,7 @@
 
 Live site: https://loganjiangca.github.io/
 
-A static portfolio with English, French, and Chinese navigation. The categories are ordered **01 AML Analytics → 02 Solution Consulting → 03 Statistical & Machine Learning → 04 Quantitative Investing**. Only published work is listed: three AML projects, one consulting project, two machine-learning projects, and two quantitative tools. The six hosted projects open in English. The graph screening project also offers Chinese, and the other five hosted projects offer French and Chinese. The machine-learning entries link to their complete English notebooks on GitHub.
+A static portfolio with English, French, and Chinese navigation. The categories are ordered **01 AML Analytics → 02 Solution Consulting → 03 Statistical & Machine Learning → 04 Quantitative Investing**. Only published work is listed: three AML projects, one consulting project, two machine-learning projects, and two quantitative tools. The six hosted projects default to English and offer French and Chinese. The AML graph screening project and Police Academy case study also follow the language selected on the portfolio homepage. The machine-learning entries link to their complete English notebooks on GitHub.
 
 ## Published projects
 
@@ -10,7 +10,7 @@ A static portfolio with English, French, and Chinese navigation. The categories 
 | --- | --- | --- | --- |
 | AML Analytics | AML Detection Platform Model | [`projects/aml/`](projects/aml/index.html) | Static application with five business models, 42 rule groups and 68 source sub-rules |
 | AML Analytics | Securities Market Insider Trading Risk Assessment Model | [`projects/insider-trading/`](projects/insider-trading/index.html) | Standalone research presentation distinguishing report content from the fictional interactive case |
-| AML Analytics | Combining Account Behavior Analysis and Graph Deep Learning for AML Screening | [Open project](projects/aml-graph-screening/index.html) | Bilingual interactive screening and account review on simulated IBM transfers using a random forest and GINE |
+| AML Analytics | Combining Account Behavior Analysis and Graph Deep Learning for AML Screening | [Open project](projects/aml-graph-screening/index.html) | Trilingual interactive screening and account review on simulated IBM transfers using a random forest and GINE |
 | Solution Consulting | Police Academy Big Data Practical Training Platform | [`projects/police-academy/`](projects/police-academy/index.html) | Finalized trilingual solution-design case study under Solution Consulting |
 | Statistical & Machine Learning | Pharmacy Transaction Revenue Prediction (Machine Learning) | [Original notebook](https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb) | Public English notebook: 62,139 pharmacy sales records; linear regression and random forest; per-transaction revenue prediction with known units sold |
 | Statistical & Machine Learning | Hotel Booking Cancellation Prediction | [Complete notebook](https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb) | Team project with 87,229 cleaned bookings. Logan's contribution covers model comparison, chronological cross-validation and error analysis. The team's final ensemble has test ROC-AUC 0.804 |
