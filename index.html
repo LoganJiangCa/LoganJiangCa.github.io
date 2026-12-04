@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Logan Jiang's portfolio in AML, statistical machine learning, solution consulting, and quantitative investing."
+      content="Logan Jiang's portfolio in data analysis and machine learning, AML, solution consulting, and quantitative investing."
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261127-projects-first" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261204-project-previews" />
   </head>
   <body>
     <header class="topbar">
@@ -90,8 +90,17 @@
 
         <div class="portfolio-layout">
           <div class="portfolio-nav" role="group" aria-label="Choose a portfolio field" data-i18n-aria-label="chooseField">
-            <button class="portfolio-card reveal" type="button" data-category="aml" aria-pressed="true">
+            <button class="portfolio-card reveal" type="button" data-category="ml" aria-pressed="true">
               <span class="card-number">01</span>
+              <span class="card-content">
+                <h3 data-category-title="ml">Data Analysis &amp; Machine Learning</h3>
+                <span class="card-label" data-category-label="ml">DATA ANALYSIS · ML</span>
+              </span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button class="portfolio-card reveal" type="button" data-category="aml" aria-pressed="false">
+              <span class="card-number">02</span>
               <span class="card-content">
                 <h3 data-category-title="aml">AML Analytics</h3>
                 <span class="card-label" data-category-label="aml">AML · FINANCIAL CRIME</span>
@@ -100,19 +109,10 @@
             </button>
 
             <button class="portfolio-card reveal" type="button" data-category="consulting" aria-pressed="false">
-              <span class="card-number">02</span>
+              <span class="card-number">03</span>
               <span class="card-content">
                 <h3 data-category-title="consulting">Solution Consulting</h3>
                 <span class="card-label" data-category-label="consulting">INSIGHT · SOLUTIONS</span>
-              </span>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </button>
-
-            <button class="portfolio-card reveal" type="button" data-category="ml" aria-pressed="false">
-              <span class="card-number">03</span>
-              <span class="card-content">
-                <h3 data-category-title="ml">Statistical &amp; Machine Learning</h3>
-                <span class="card-label" data-category-label="ml">STATISTICS · ML</span>
               </span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </button>
@@ -127,13 +127,11 @@
             </button>
           </div>
 
-          <div id="category-detail" class="detail-wrap reveal" data-tone="aml">
+          <div id="category-detail" class="detail-wrap reveal" data-tone="ml">
             <div class="detail-copy" aria-live="polite" aria-atomic="true">
-              <span class="micro-label" id="detail-kicker">FIELD 01 / AML</span>
-              <h3 id="detail-title">AML Analytics</h3>
-              <p id="detail-description">
-                Explore rule-based AML monitoring, insider trading investigations, and graph-based transaction screening. See how account relationships generate leads and how investigators check them against transaction records.
-              </p>
+              <span class="micro-label" id="detail-kicker">FIELD 01 / DATA ANALYSIS / ML</span>
+              <h3 id="detail-title">Data Analysis &amp; Machine Learning</h3>
+              <p id="detail-description">A rigorous workflow from data exploration and feature engineering to model development, evaluation, and interpretation.</p>
             </div>
             <div id="project-card-window" class="project-card-window" role="region" aria-roledescription="carousel" aria-label="Project gallery. Use the left and right arrow keys to browse" data-i18n-aria-label="projectGallery" tabindex="0">
               <div id="project-card-track" class="project-card-track"></div>
@@ -151,7 +149,7 @@
               <div class="carousel-position">
                 <span id="carousel-current" aria-hidden="true">01</span>
                 <div id="carousel-track" class="carousel-track" role="group" aria-label="Choose a project" data-i18n-aria-label="chooseProject"></div>
-                <span id="carousel-total" aria-hidden="true">03</span>
+                <span id="carousel-total" aria-hidden="true">02</span>
                 <span id="carousel-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
               </div>
               <button
@@ -166,8 +164,9 @@
             </div>
             <div id="project-detail" class="project-detail" aria-live="polite" aria-atomic="true">
               <span id="project-detail-label" class="micro-label" data-i18n="projectDetailLabel">About this project</span>
-              <h4 id="project-detail-title">Anti-Money Laundering Detection Platform Model</h4>
-              <p id="project-detail-description">Demonstrates underground-banking transaction monitoring with synthetic data: five business models, 42 rule groups and 68 original subrules. Supports English, French and Chinese. Click to view model parameters. The model is in production at a state-owned commercial bank in a Chinese city.</p>
+              <h4 id="project-detail-title">Pharmacy Transaction Revenue Prediction (Machine Learning)</h4>
+              <p id="project-detail-description">Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.</p>
+              <a id="project-notebook" class="notebook-link" data-i18n="viewNotebook" href="https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb" hidden>View the full analysis notebook</a>
               <ul id="project-contributions" class="project-contributions" hidden></ul>
             </div>
           </div>
@@ -237,6 +236,7 @@
       const projectDetailTitle = document.querySelector("#project-detail-title");
       const projectDetailDescription = document.querySelector("#project-detail-description");
       const projectDetailLabel = document.querySelector("#project-detail-label");
+      const projectNotebook = document.querySelector("#project-notebook");
       const projectContributions = document.querySelector("#project-contributions");
       const carouselCurrent = document.querySelector("#carousel-current");
       const carouselTotal = document.querySelector("#carousel-total");
@@ -244,7 +244,7 @@
       const languages = {
         "zh-CN": {
           title: "Logan Jiang — 个人作品集",
-          description: "Logan Jiang 的个人作品集，聚焦 AML、统计机器学习、解决方案咨询与量化投资。",
+          description: "Logan Jiang 的个人作品集，聚焦数据分析和机器学习、反洗钱分析、解决方案咨询与量化投资。",
           fieldPrefix: "方向",
           navLabel: "主导航",
           brandLabel: "Logan Jiang 首页",
@@ -287,6 +287,7 @@
           previousProject: "上一张作品",
           nextProject: "下一张作品",
           openProject: "打开作品",
+          viewNotebook: "查看完整分析 Notebook",
           published: "已发布",
           projectDetailLabel: "作品说明",
           contributionLabel: "我的贡献",
@@ -301,7 +302,7 @@
         },
         en: {
           title: "Logan Jiang — Selected Work",
-          description: "Logan Jiang's portfolio in AML, statistical machine learning, solution consulting, and quantitative investing.",
+          description: "Logan Jiang's portfolio in data analysis and machine learning, AML, solution consulting, and quantitative investing.",
           fieldPrefix: "FIELD",
           navLabel: "Main navigation",
           brandLabel: "Logan Jiang home",
@@ -344,6 +345,7 @@
           previousProject: "Previous project card",
           nextProject: "Next project card",
           openProject: "Open project",
+          viewNotebook: "View the full analysis notebook",
           published: "Published",
           projectDetailLabel: "About this project",
           contributionLabel: "My contribution",
@@ -358,7 +360,7 @@
         },
         fr: {
           title: "Logan Jiang — Portfolio",
-          description: "Le portfolio de Logan Jiang : AML, apprentissage automatique statistique, conseil en solutions et investissement quantitatif.",
+          description: "Le portfolio de Logan Jiang : analyse de données et apprentissage automatique, lutte contre le blanchiment, conseil en solutions et investissement quantitatif.",
           fieldPrefix: "DOMAINE",
           navLabel: "Navigation principale",
           brandLabel: "Accueil de Logan Jiang",
@@ -401,6 +403,7 @@
           previousProject: "Carte précédente",
           nextProject: "Carte suivante",
           openProject: "Voir le projet",
+          viewNotebook: "Consulter le notebook d’analyse",
           published: "Publié",
           projectDetailLabel: "À propos du projet",
           contributionLabel: "Ma contribution",
@@ -417,9 +420,9 @@
 
       const categories = {
         aml: {
-          number: "01",
+          number: "02",
           tone: "aml",
-          artMark: "A",
+          previews: ["aml-rules.webp", "insider-trading.webp", "aml-network.webp"],
           label: { "zh-CN": "AML", en: "AML", fr: "LBC / AML" },
           title: { "zh-CN": "反洗钱分析", en: "AML Analytics", fr: "Analyse LBC / AML" },
           cardLabel: { "zh-CN": "AML · 金融犯罪", en: "AML · FINANCIAL CRIME", fr: "LBC · CRIMINALITÉ FINANCIÈRE" },
@@ -452,9 +455,9 @@
           },
         },
         consulting: {
-          number: "02",
+          number: "03",
           tone: "consulting",
-          artMark: "S",
+          previews: ["police-academy.webp"],
           label: { "zh-CN": "解决方案咨询", en: "SOLUTION CONSULTING", fr: "CONSEIL EN SOLUTIONS" },
           title: { "zh-CN": "解决方案咨询", en: "Solution Consulting", fr: "Conseil en solutions" },
           cardLabel: { "zh-CN": "洞察 · 解决方案", en: "INSIGHT · SOLUTIONS", fr: "ANALYSE · SOLUTIONS" },
@@ -481,21 +484,21 @@
           },
         },
         ml: {
-          number: "03",
+          number: "01",
           tone: "ml",
-          artMark: "M",
-          label: { "zh-CN": "统计 / 机器学习", en: "STATISTICS / ML", fr: "STATISTIQUES / ML" },
-          title: { "zh-CN": "统计与机器学习", en: "Statistical & Machine Learning", fr: "Statistiques et apprentissage automatique" },
-          cardLabel: { "zh-CN": "统计 · 机器学习", en: "STATISTICS · ML", fr: "STATISTIQUES · ML" },
+          previews: ["pharmacy.webp", "hotel.webp"],
+          label: { "zh-CN": "数据分析 / 机器学习", en: "DATA ANALYSIS / ML", fr: "ANALYSE DE DONNÉES / ML" },
+          title: { "zh-CN": "数据分析和机器学习", en: "Data Analysis & Machine Learning", fr: "Analyse de données et apprentissage automatique" },
+          cardLabel: { "zh-CN": "数据分析 · 机器学习", en: "DATA ANALYSIS · ML", fr: "ANALYSE DE DONNÉES · ML" },
           description: {
             "zh-CN": "以扎实的数据理解和统计方法为基础，呈现从特征探索、模型构建到评估解释的完整思路。",
             en: "A rigorous workflow from data exploration and feature engineering to model development, evaluation, and interpretation.",
             fr: "Une démarche rigoureuse, de l’exploration des données et des variables jusqu’à la création, l’évaluation et l’interprétation des modèles.",
           },
           topics: {
-            "zh-CN": ["药房交易收入预测（机器学习）", "酒店预订取消预测"],
-            en: ["Pharmacy Transaction Revenue Prediction (Machine Learning)", "Hotel Booking Cancellation Prediction"],
-            fr: ["Prédiction des revenus des transactions en pharmacie (apprentissage automatique)", "Prédiction des annulations de réservations hôtelières"],
+            "zh-CN": ["药房交易收入预测（机器学习）", "酒店预订取消预测（深度学习）"],
+            en: ["Pharmacy Transaction Revenue Prediction (Machine Learning)", "Hotel Booking Cancellation Prediction (Deep Learning)"],
+            fr: ["Prédiction des revenus des transactions en pharmacie (apprentissage automatique)", "Prédiction des annulations de réservations hôtelières (apprentissage profond)"],
           },
           projectDescriptions: {
             "zh-CN": [
@@ -537,7 +540,7 @@
         quant: {
           number: "04",
           tone: "quant",
-          artMark: "Q",
+          previews: ["stock-quotes.webp", "oversold.webp"],
           label: { "zh-CN": "量化投资", en: "QUANTITATIVE INVESTING", fr: "INVESTISSEMENT QUANTITATIF" },
           title: { "zh-CN": "量化投资", en: "Quantitative Investing", fr: "Investissement quantitatif" },
           cardLabel: { "zh-CN": "研究 · 回测", en: "RESEARCH · BACKTESTING", fr: "RECHERCHE · BACKTESTING" },
@@ -568,6 +571,7 @@
         },
       };
 
+      const hotelProjectUrl = "https://hotel-booking-risk-logan.creamyarrow4.chatgpt.site/";
       const projectDestinations = {
         aml: [
           "projects/aml/index.html",
@@ -579,7 +583,7 @@
         ],
         ml: [
           "https://github.com/LoganJiangCa/Machine-Learning-projects/blob/main/pharmacy-revenue-prediction/pharmacy_revenue_prediction_ML%20project.ipynb",
-          "https://github.com/LoganJiangCa/Hotel-Cancellation-Prediction/blob/main/notebooks/hotel_cancellation_prediction.ipynb",
+          hotelProjectUrl,
         ],
         quant: [
           "Stock%20Quantitative_Tools/Stock%20Quotes%20%26%20Technical%20Analysis.%20bilingual.html",
@@ -588,7 +592,7 @@
       };
 
       let currentLanguage = "en";
-      let currentCategory = "aml";
+      let currentCategory = cards[0].dataset.category;
       let currentProject = 0;
       let carouselPosition = 1;
       let isSliding = false;
@@ -600,44 +604,6 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const languageButtons = document.querySelectorAll(".language-switch button");
       const carouselAnnouncement = document.querySelector("#carousel-announcement");
-
-      function projectIllustration(category, index) {
-        const accent = "var(--detail-accent)";
-        const pop = "var(--detail-pop)";
-        let drawing = "";
-        if (category === "aml") {
-          const centerX = [180, 205, 155][index];
-          const nodes = [[65, 51], [80, 130], [283, 43], [294, 123]];
-          drawing = `<g stroke="${accent}" stroke-opacity=".35" stroke-width="1.6">${nodes.map(([x, y]) => `<path d="M${x} ${y}L${centerX} 86"/>`).join("")}</g>
-            ${nodes.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === index ? 15 : 10}" fill="${i === index ? pop : "#fffefb"}" stroke="${accent}" stroke-width="1.6"/>`).join("")}
-            <circle cx="${centerX}" cy="86" r="36" fill="#fffefb" stroke="${accent}" stroke-width="2"/>
-            <circle cx="${centerX}" cy="86" r="26" fill="${pop}"/>
-            <path d="M${centerX - 10} 86l7 7 14-16" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-        } else if (category === "ml") {
-          const curves = ["M45 130C90 128 100 105 140 96S220 60 310 40", "M45 123C100 35 130 138 185 78S270 45 310 52", "M45 130C100 130 110 50 175 62S235 95 310 37"];
-          drawing = `<g stroke="${accent}" stroke-opacity=".14"><path d="M45 40H315M45 85H315M45 130H315"/><path d="M90 30V140M160 30V140M230 30V140M300 30V140"/></g>
-            <path d="M40 28V140H320" stroke="${accent}" stroke-opacity=".5" stroke-linecap="round"/>
-            ${[[64, 122], [94, 107], [130, 117], [158, 78], [191, 89], [223, 54], [261, 65], [295, 36]].map(([x, y], i) => `<circle cx="${x}" cy="${y + (index - 1) * (i % 2 ? 9 : -6)}" r="5" fill="${accent}" opacity=".5"/>`).join("")}
-            <path d="${curves[index]}" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="${[140, 185, 175][index]}" cy="${[96, 78, 62][index]}" r="10" fill="${pop}" stroke="#fffefb" stroke-width="4"/>`;
-        } else if (category === "consulting") {
-          drawing = `<path d="M85 85H270" stroke="${accent}" stroke-width="2" stroke-dasharray="5 6"/>
-            ${[72, 180, 288].map((x, i) => `<rect x="${x - 32}" y="53" width="64" height="64" rx="22" fill="${i === index % 3 ? pop : "#fffefb"}" stroke="${accent}" stroke-opacity=".5"/>
-              <circle cx="${x}" cy="85" r="${i === index % 3 ? 13 : 8}" fill="none" stroke="${accent}" stroke-width="2"/>
-              <path d="M${x - 15} 135H${x + 15}" stroke="${accent}" stroke-width="3" stroke-opacity=".3" stroke-linecap="round"/>`).join("")}
-            <path d="M110 35Q180 0 250 35" stroke="${accent}" stroke-opacity=".3" stroke-width="1.5"/>`;
-        } else {
-          const heights = [29, 46, 35, 61, 44, 70, 51, 76];
-          drawing = `<path d="M35 140H325" stroke="${accent}" stroke-opacity=".2"/>
-            ${heights.map((height, i) => {
-              const x = 53 + i * 35;
-              const y = 132 - height - (index * 8 * (i % 2));
-              return `<path d="M${x} ${y - 11}V${y + 35}" stroke="${accent}" stroke-width="1.5"/><rect x="${x - 7}" y="${y}" width="14" height="24" rx="4" fill="${i % 3 === index ? accent : pop}"/>`;
-            }).join("")}
-            <path d="${["M43 105Q98 134 145 91T218 76T315 31", "M43 61Q105 119 158 117T238 83T315 45", "M43 124Q98 115 145 91T218 60T315 28"][index]}" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>`;
-        }
-        return `<svg viewBox="0 0 360 180" fill="none" aria-hidden="true" focusable="false">${drawing}</svg>`;
-      }
 
       function renderCategory(animate = false) {
         const category = categories[currentCategory];
@@ -673,8 +639,7 @@
             const top = document.createElement("div");
             const label = document.createElement("span");
             const number = document.createElement("span");
-            const artwork = document.createElement("div");
-            const illustration = document.createElement("span");
+            const preview = document.createElement("img");
             const title = document.createElement("h4");
             const footer = document.createElement("div");
             const status = document.createElement("span");
@@ -702,11 +667,10 @@
             label.textContent = category.cardLabel[currentLanguage];
             number.className = "project-card-status";
             number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(topics.length).padStart(2, "0")}`;
-            artwork.className = "project-card-art";
-            artwork.dataset.caption = `${category.label.en} / ${String(index + 1).padStart(2, "0")}`;
-            artwork.setAttribute("aria-hidden", "true");
-            illustration.className = "project-card-illustration";
-            illustration.innerHTML = projectIllustration(currentCategory, index);
+            preview.className = "project-card-preview";
+            preview.src = "assets/previews/" + category.previews[index];
+            preview.alt = "";
+            preview.decoding = "async";
             title.className = "project-card-title";
             title.textContent = topic;
             footer.className = "project-card-footer";
@@ -718,9 +682,8 @@
               : languages[currentLanguage].comingSoon;
 
             top.append(label, number);
-            artwork.append(illustration);
             footer.append(status, action);
-            card.append(top, artwork, title, footer);
+            card.append(top, preview, title, footer);
             slide.append(card);
             return slide;
           })
@@ -758,6 +721,7 @@
         projectCardWindow.setAttribute("aria-label", singleProject ? languages[currentLanguage].singleProjectGallery : languages[currentLanguage].projectGallery);
         projectDetailTitle.textContent = topics[currentProject];
         projectDetailDescription.textContent = category.projectDescriptions[currentLanguage][currentProject];
+        projectNotebook.hidden = projectDestinations[currentCategory][currentProject] !== hotelProjectUrl;
         const contributions = category.projectContributions?.[currentProject]?.[currentLanguage] || [];
         projectDetailLabel.textContent = contributions.length
           ? languages[currentLanguage].contributionLabel
