@@ -378,6 +378,17 @@
 .rd-button:hover:enabled{background:#e8f1eb}.rd-button.small{font-size:.875rem}.rd-button:disabled{opacity:.5}
 .rd-button.primary{margin:17px 0 0;width:100%;min-height:44px;background:var(--teal);border-color:var(--teal);color:white}
 .rd-button.primary:hover:enabled{background:#0d5148}
+.rd-guide { margin: 0 0 18px; padding: 14px 16px; border: 1px solid #c4d6ca; border-radius: 10px; background: #f3f7f2; }
+.rd-guide h3 { margin: 0; font-size: 1.06rem; color: #214638; }
+.rd-guide ol { margin: 8px 0; padding-inline-start: 1.55rem; }
+.rd-guide li { padding-inline-start: 2px; line-height: 1.55; }
+.rd-guide li + li { margin-top: 8px; }
+.rd-guide li::marker { color: var(--teal); font-weight: 700; }
+.rd-guide .rd-button.primary { width: auto; margin: 0; }
+.rd-guide .rd-account-example { display: block; margin-top: 4px; }
+.rd-guide p, .rd-case-help { margin: 6px 0 0; color: var(--muted); line-height: 1.55; }
+.rd-guide button:focus-visible, .rd-evidence-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.rd-case { scroll-margin-top: 5rem; }
 .rd-local{font-size:.875rem;line-height:1.6;margin-top:9px}
 .rd-dispatch-title{padding-bottom:8px;border-bottom:1px solid var(--line)}
 .rd-dispatch-title h3{font-size:1rem}
@@ -392,6 +403,7 @@
 .rd-case-evidence label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:650}
 .rd-case-evidence select{padding:5px 10px;border:1px solid #aec2b7;border-radius:6px;background:white;color:var(--ink)}
 @media(max-width:880px){.rd-columns{grid-template-columns:1fr}.rd-batch{margin-top:18px}}
+@media(max-width:880px){.rd-review{grid-row:1}}
 @media(max-width:420px){.rd-card{padding:16px 14px}.rd-risk-grid{gap:5px;grid-template-columns:.9fr 1.15fr auto}.rd-amount,.rd-id,.rd-branch{font-size:.82rem}.rd-risk-head span:last-child{min-width:5em}.rd-count,.rd-batch,.rd-local{font-size:.825rem}.rd-batch{gap:4px 8px}.rd-batch span{padding-left:8px}.rd-case-header{gap:7px}}
 .rd-replay{margin-top:6px;border:0;padding:4px 0;color:var(--teal);background:transparent;font-size:.875rem;text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -875,9 +887,18 @@ html[lang="en"] .rd-card, html[lang="en"] .mth-directory-heading>div { overflow-
 <div class="rd-card-head"><h2 data-zh="人工复核库" id="lxCasesHeading" tabindex="-1">Human review queue</h2><span class="rd-count" id="rdQueueCount"></span></div>
 <p class="rd-description" data-zh="按不同触发交易数排列账户，再按双路命中笔数排序。同分时依银行及账号排序。结班时排名前 100 的账户各形成一个正式案件。">Rank accounts by distinct flagged transfers, then by transfers flagged by both models. Bank and account IDs break ties. The top 100 accounts each received a case at shift close.</p>
 <div class="rd-dispatch">
+<aside class="rd-guide" aria-labelledby="rdGuideTitle">
+<h3 id="rdGuideTitle" data-zh="小向导 · 从账户查看模型评分">Quick guide · Find the model scores for an account</h3>
+<ol>
+  <li><button class="rd-button primary" id="rdSend" type="button"></button></li>
+  <li><span data-zh="点下方「已推送的账户案件」中的任一账号，或直接打开这个账户。">Select an account number under “Dispatched account cases”, or open this account.</span>
+    <button class="rd-button rd-account-example" id="rdGuideAccount" type="button" disabled></button></li>
+  <li data-zh="在展开的案件里，点「触发本案的交易」下带 # 的交易编号。">In the open case, select a transfer ID starting with # under “Transfers that triggered this case”.</li>
+</ol>
+<p data-zh="案件按账户归集，模型对每笔交易分别评分。打开交易后，就能看到随机森林的账户行为分、GINE 的网络分，以及各自是否触发预警。">Cases group transfers by account. Each transfer has its own random forest account behavior score and GINE network score. Its detail shows both scores and which model flagged it.</p>
+</aside>
 <div class="rd-dispatch-title"><h3 data-zh="待推送账户" id="rdListHeading">Accounts ready to send</h3><span id="rdCapacity"></span></div>
 <div id="rdCases"></div><div class="rd-pagination rd-full-pager" id="rdCasePager"></div>
-<button class="rd-button primary" id="rdSend" type="button"></button>
 <p class="rd-local" id="rdLocalHint"></p>
 <button class="rd-replay" data-zh="重新演示此批次" hidden="" id="rdReplay" type="button">Restart this demo batch</button>
 </div>
@@ -1170,6 +1191,7 @@ html[lang="en"] .rd-card, html[lang="en"] .mth-directory-heading>div { overflow-
     if (!issued) return item;
     const evidence = node('div', undefined, 'rd-case-evidence');
     evidence.append(node('strong', local('触发本案的交易', 'Transfers that triggered this case')));
+    evidence.append(node('p', local('点下面任一 # 交易编号，查看该笔的随机森林和 GINE 评分。', 'Select a # transfer ID below to see its random forest and GINE scores.'), 'rd-case-help'));
     const links = node('ul');
     const controls = node('div', undefined, 'rd-pagination rd-full-pager');
     caseEvidence(subject, links, controls);
@@ -1196,6 +1218,10 @@ html[lang="en"] .rd-card, html[lang="en"] .mth-directory-heading>div { overflow-
     byId('rdCapacity').textContent = local(accounts.size + ' 个候选账户中排名前 ' + selected.length, 'Top ' + selected.length + ' of ' + accounts.size + ' candidate accounts');
     const start = casePage * pageSize;
     byId('rdCases').replaceChildren(...selected.slice(start, start + pageSize).map((subject, i) => makeCase(subject, start + i, issued)));
+    const example = selected[start];
+    const guideAccount = byId('rdGuideAccount');
+    guideAccount.disabled = !issued || !example;
+    guideAccount.textContent = example ? local('打开账户 ', 'Open account ') + example.account : local('暂无账户', 'No accounts available');
     pager(byId('rdCasePager'), casePage, selected.length, local('账户案件', 'Account cases'), next => {
       casePage = next;
       drawQueue();
@@ -1222,9 +1248,15 @@ html[lang="en"] .rd-card, html[lang="en"] .mth-directory-heading>div { overflow-
     if (read('issued') === '1') return;
     save('issued', '1');
     drawQueue();
-    const first = byId('rdCases').querySelector('summary');
-    if (first) first.focus({preventScroll:true});
+    byId('rdGuideAccount').focus({preventScroll:true});
     outcome('已将 ' + selected.length + ' 个高危账户案件推送到人工复核库。', selected.length + ' account cases were added to the human review queue.');
+  });
+  byId('rdGuideAccount').addEventListener('click', () => {
+    const exampleCase = byId('rdCases').querySelector('details.rd-case');
+    if (!exampleCase) return;
+    exampleCase.open = true;
+    exampleCase.querySelector('.rd-evidence-link').focus({preventScroll:true});
+    exampleCase.scrollIntoView({block:'start'});
   });
   byId('rdReplay').addEventListener('click', () => {
     for (const subject of selected) if (read('case:' + subject.key) !== null) save('case:' + subject.key, null);
