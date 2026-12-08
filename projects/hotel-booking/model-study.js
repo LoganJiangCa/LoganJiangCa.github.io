@@ -158,7 +158,6 @@ export function renderModelStudy(lang = 'en') {
   if (!section) return;
   const copy = messages[lang] ?? messages.en;
   const formatter = new Intl.NumberFormat(lang, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-  const variantsOpen = section.querySelector('.version-study')?.open ?? false;
   const heldOutMetrics = heldOut.map(({ label, auc }) =>
     `<div><dt>${copy[label]}</dt><dd>${formatter.format(auc)}</dd></div>`
   ).join('');
@@ -193,8 +192,8 @@ export function renderModelStudy(lang = 'en') {
         </table>
       </div>
     </div>
-    <details class="version-study"${variantsOpen ? ' open' : ''}>
-      <summary id="versions-heading">${copy.versionsTitle}</summary>
+    <section class="version-study">
+      <h3 id="versions-heading">${copy.versionsTitle}</h3>
       <p>${copy.intro}</p>
       <p>${copy.versionGuide}</p>
       <p class="version-legend" id="version-legend">${copy.legend}</p>
@@ -206,6 +205,6 @@ export function renderModelStudy(lang = 'en') {
       </div>
       <p class="study-note version-guide">${copy.tieNote}</p>
       <p class="study-note version-guide">${copy.metricGuide}</p>
-    </details>
+    </section>
     <a class="study-source" href="${notebookUrl}">${copy.source}</a>`;
 }

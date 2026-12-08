@@ -61,11 +61,8 @@
 .study-metrics > div:first-child dd { color: var(--red); }
 .study-table thead th:last-child { white-space: normal; }
 /* Compare feature versions on the same cross-validation scale. */
-.version-study { margin-top: clamp(18px, 2.5vw, 32px); padding: 0 clamp(12px, 2vw, 24px); background: var(--paper); border: 1px solid var(--line); }
-.version-study > summary { padding-block: 16px; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
-.version-study > summary::marker { color: var(--red); }
-.version-study[open] { padding-bottom: 18px; }
-.version-study[open] > summary { margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.version-study { margin-top: clamp(18px, 2.5vw, 32px); padding: 16px clamp(12px, 2vw, 24px) 18px; background: var(--paper); border: 1px solid var(--line); }
+.version-study > h3 { margin-bottom: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .version-study > p + p { margin-top: 8px; }
 .version-study > p { max-width: 88ch; }
 .version-study p.version-legend { margin: 10px 0 13px; font-size: .92rem; }
