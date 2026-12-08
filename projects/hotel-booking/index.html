@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="model-study.css">
   <link rel="stylesheet" href="workflow.css">
+  <link rel="stylesheet" href="decision-study.css">
 </head>
 <body>
   <header class="masthead">
@@ -16,6 +17,7 @@
       <nav aria-label="On this page" data-i18n-aria="navigation">
         <a href="#booking" data-i18n="navBooking">Booking form</a>
         <a href="#result" data-i18n="navPrediction">Prediction</a>
+        <a href="#room-night-study" data-i18n="navForecast">Room-night forecast</a>
         <a href="#workflow" data-i18n="navWorkflow">Project workflow</a>
         <a href="#models" data-i18n="navModels">Model comparison</a>
       </nav>
@@ -30,8 +32,11 @@
     <section class="intro" aria-labelledby="project-title">
       <div class="intro-copy">
         <h1 id="project-title"><span data-i18n="heroTitle">Hotel Booking Cancellation Prediction</span> <span class="method" data-i18n="heroMethod">(Deep Learning)</span></h1>
-        <p data-i18n="heroIntro">Estimate the chance that a single hotel reservation will be cancelled, then decide whether to follow up.</p>
-        <a class="notebook-link" id="analysis-notebook" href="https://github.com/LoganJiangCa/Insy684-Mlops-Project/blob/main/notebooks/hotel_cancellation_prediction_MLflow.ipynb"><span aria-hidden="true" class="book-glyph"></span><span data-i18n="heroNotebook">Open the MLflow notebook</span></a>
+        <p data-i18n="heroIntro">Compare the cancellation risk for the same stay booked 1 day or 90 days ahead. You can also edit the booking and run your own prediction.</p>
+        <div class="intro-actions">
+          <button type="button" id="try-sample" class="sample-action" disabled data-i18n="trySample">Try the sample booking</button>
+          <a class="notebook-link" id="analysis-notebook" href="https://github.com/LoganJiangCa/Insy684-Mlops-Project/blob/main/notebooks/hotel_cancellation_prediction_MLflow.ipynb"><span aria-hidden="true" class="book-glyph"></span><span data-i18n="heroNotebook">Open the MLflow notebook</span></a>
+        </div>
       </div>
       <img class="lobby" src="hotel-lobby.webp" width="1536" height="1024" fetchpriority="high" alt="">
     </section>
@@ -47,7 +52,7 @@
           <summary data-i18n="moreDetails">More booking details</summary>
           <div id="additional-fields"></div>
         </details>
-        <p id="error" class="error" role="alert" hidden></p>
+        <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
         <button id="submit" class="predict" type="submit" data-i18n="predict" disabled>Predict cancellation</button>
       </form>
       <section id="result" class="result" aria-labelledby="result-title" tabindex="-1">
@@ -64,6 +69,16 @@
           <h3 data-i18n="staffAction">Staff action</h3>
           <p id="decision" class="decision" data-i18n="awaiting">Awaiting prediction</p>
           <p class="rule" data-i18n="rule">Flag for follow-up when the estimated risk is above 45%.</p>
+          <section id="score-comparison" class="score-comparison" aria-labelledby="comparison-title" hidden>
+            <h3 id="comparison-title" data-i18n="comparisonTitle">Prediction comparison</h3>
+            <dl class="score-pair">
+              <div><dt data-i18n="previousEstimate">Previous score</dt><dd id="before-score"></dd></div>
+              <div><dt data-i18n="updatedEstimate">Updated score</dt><dd id="after-score"></dd></div>
+            </dl>
+            <p class="score-delta" id="score-delta"></p>
+            <p id="threshold-change"></p>
+            <div id="changed-fields"></div>
+          </section>
           <div id="receipt" hidden>
             <h3 data-i18n="scoredBooking">Scored booking</h3>
             <p id="booking-summary"></p>
@@ -76,10 +91,13 @@
       </section>
       <p id="announcement" class="sr-only" role="status"></p>
     </div>
+    <section id="threshold-study" aria-labelledby="threshold-study-title"></section>
+    <section id="room-night-study" aria-labelledby="room-night-study-title"></section>
     <section id="workflow" aria-labelledby="workflow-title"></section>
     <section id="models" aria-labelledby="models-title" class="model-study"></section>
   </main>
   <script type="module" src="app.js"></script>
+  <script type="module" src="decision-study.js"></script>
   <script type="module" src="model-section-entry.js"></script>
 </body>
 </html>

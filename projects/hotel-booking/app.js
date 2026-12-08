@@ -8,6 +8,8 @@ const additional = document.querySelector('#additional-fields');
 const advanced = document.querySelector('#advanced');
 const reset = document.querySelector('#reset');
 const submit = document.querySelector('#submit');
+const trySample = document.querySelector('#try-sample');
+const comparison = document.querySelector('#score-comparison');
 const error = document.querySelector('#error');
 const result = document.querySelector('#result');
 const score = document.querySelector('#probability');
@@ -22,8 +24,9 @@ const descriptors = new Map(groups.flatMap(([, fields]) => fields.map(field => [
 const textChoices = new Map();
 let lang = 'en';
 let sample;
-let busy = false;
+let scoringMode = '';
 let lastScore;
+let previousScore;
 let status = 'initialDescription';
 let problem;
 
@@ -96,15 +99,72 @@ function setProblem(next) {
   }
 }
 
+function comparisonValue(key, value) {
+  if (value == null) return translate(lang, 'unfilled');
+  const label = optionLabel(lang, key, value);
+  if (typeof label === 'number') {
+    return new Intl.NumberFormat(locales[lang], { useGrouping: false, maximumFractionDigits: 12 }).format(label);
+  }
+  return label;
+}
+
+function renderComparison() {
+  comparison.hidden = !previousScore || !lastScore;
+  if (comparison.hidden) return '';
+  const before = previousScore.data.cancellation_probability;
+  const after = lastScore.data.cancellation_probability;
+  document.querySelector('#before-score').textContent = riskPercent(lang, before);
+  document.querySelector('#after-score').textContent = riskPercent(lang, after);
+  const delta = new Intl.NumberFormat(locales[lang], {
+    minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero',
+  }).format((after - before) * 100);
+  const deltaText = translate(lang, 'scoreDelta', { value: delta });
+  document.querySelector('#score-delta').textContent = deltaText;
+  const priorFlag = previousScore.prediction.flag;
+  const newFlag = lastScore.prediction.flag;
+  const outcome = priorFlag ? (newFlag ? 'stableHigh' : 'crossedBelow') : (newFlag ? 'crossedAbove' : 'stableLow');
+  const thresholdText = translate(lang, outcome);
+  document.querySelector('#threshold-change').textContent = thresholdText;
+
+  const container = document.querySelector('#changed-fields');
+  const wasOpen = container.querySelector('details')?.open ?? false;
+  const changes = [];
+  for (const key of descriptors.keys()) {
+    const from = previousScore.booking[key];
+    const to = lastScore.booking[key];
+    if (from !== to) {
+      changes.push(translate(lang, key) + ' · ' + comparisonValue(key, from) + ' → ' + comparisonValue(key, to));
+    }
+  }
+  if (changes.length <= 1) {
+    container.textContent = changes[0] ?? translate(lang, 'unchangedInputs');
+  } else {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    const list = document.createElement('ul');
+    summary.textContent = translate(lang, 'changedInputs', { count: changes.length });
+    for (const change of changes) {
+      const item = document.createElement('li');
+      item.textContent = change;
+      list.append(item);
+    }
+    details.open = wasOpen;
+    details.append(summary, list);
+    container.replaceChildren(details);
+  }
+  return deltaText + ' · ' + thresholdText;
+}
+
 function renderResult() {
+  const comparisonAnnouncement = renderComparison();
   if (!lastScore) {
     result.dataset.state = 'idle';
     score.textContent = '—';
-    description.textContent = translate(lang, busy ? 'busyDescription' : status);
-    decision.textContent = translate(lang, busy ? 'calculating' : 'awaiting');
+    description.textContent = translate(lang, scoringMode ? 'busyDescription' : status);
+    decision.textContent = translate(lang, scoringMode ? 'calculating' : 'awaiting');
     bar.style.width = '0%';
     receipt.hidden = true;
-    announcement.textContent = busy ? translate(lang, 'busyDescription') : '';
+    announcement.textContent = scoringMode ? translate(lang, 'busyDescription') : '';
     return;
   }
   const { data, booking, prediction } = lastScore;
@@ -112,7 +172,11 @@ function renderResult() {
   score.textContent = riskPercent(lang, data.cancellation_probability);
   bar.style.width = prediction.width + '%';
   const roundedAtCutoff = prediction.percentage === '45.0%' && prediction.width !== 45;
-  description.textContent = translate(lang, roundedAtCutoff ? 'cutoffDescription' : 'scoreDescription');
+  let descriptionKey = roundedAtCutoff ? 'cutoffDescription' : 'scoreDescription';
+  if (scoringMode) descriptionKey = 'staleBusy';
+  else if (status === 'updatedDescription') descriptionKey = 'staleScore';
+  else if (status === 'failedDescription') descriptionKey = 'staleError';
+  description.textContent = translate(lang, descriptionKey);
   decision.textContent = translate(lang, prediction.flag ? 'followUp' : 'noFollowUp');
   document.querySelector('#booking-summary').textContent = summarizeBooking(lang, booking);
   document.querySelector('#model-version').textContent = data.model_version ?? translate(lang, 'unavailable');
@@ -123,13 +187,20 @@ function renderResult() {
   }
   receipt.hidden = false;
   const punctuation = lang === 'zh' ? '。' : '. ';
-  announcement.textContent = translate(lang, 'probabilityTitle') + ' ' + score.textContent + punctuation + decision.textContent + punctuation.trim();
+  announcement.textContent = scoringMode || status !== 'scoreDescription' ? description.textContent :
+    [translate(lang, 'probabilityTitle') + ' ' + score.textContent, decision.textContent, comparisonAnnouncement].filter(Boolean).join(punctuation);
 }
 
 function renderAvailability() {
+  const busy = Boolean(scoringMode);
+  const canRetry = problem?.code === 'sampleError';
+  trySample.disabled = busy || (!sample && !canRetry);
+  const sampleLabel = canRetry ? 'retrySample' : (scoringMode === 'sample' ? 'comparingSample' : 'trySample');
+  trySample.textContent = translate(lang, sampleLabel);
+  result.setAttribute('aria-busy', String(busy));
   submit.disabled = busy || !sample;
   reset.disabled = busy || !sample;
-  for (const field of form.querySelectorAll('input,select')) field.disabled = busy;
+  for (const field of form.querySelectorAll('input,select')) field.disabled = busy || !sample;
   form.setAttribute('aria-busy', String(busy));
   submit.textContent = translate(lang, busy ? 'predicting' : 'predict');
 }
@@ -163,10 +234,15 @@ function applyLanguage(next) {
   document.dispatchEvent(new CustomEvent('panel-language-change', { detail: { lang } }));
 }
 
-function resetBooking() {
-  for (const [key, value] of Object.entries(sample)) {
+function fillBooking(booking) {
+  for (const [key, value] of Object.entries(booking)) {
     form.elements.namedItem(key).value = textChoices.has(key) ? optionLabel(lang, key, value) : value ?? '';
   }
+}
+
+function resetBooking() {
+  fillBooking(sample);
+  previousScore = undefined;
   lastScore = undefined;
   status = 'initialDescription';
   setProblem();
@@ -177,16 +253,63 @@ for (const button of languageButtons) button.addEventListener('click', () => app
 form.noValidate = true;
 reset.addEventListener('click', resetBooking);
 form.addEventListener('input', () => {
-  lastScore = undefined;
   status = 'updatedDescription';
   setProblem();
   renderResult();
 });
 
-form.addEventListener('submit', async event => {
+async function evaluateBooking(booking) {
+  const data = await scoreBooking(booking);
+  return { booking, data, prediction: formatPrediction(data ?? {}) };
+}
+
+function showResult() {
+  result.focus({ preventScroll: true });
+  result.scrollIntoView({ block: 'start' });
+}
+
+async function runPrediction(booking, baselineBooking) {
+  scoringMode = baselineBooking ? 'sample' : 'form';
+  setProblem();
+  renderAvailability();
+  renderResult();
+  if (baselineBooking) showResult();
+  try {
+    const prior = baselineBooking ? await evaluateBooking(baselineBooking) : lastScore;
+    const next = await evaluateBooking(booking);
+    previousScore = prior;
+    lastScore = next;
+    if (baselineBooking) fillBooking(booking);
+    status = 'scoreDescription';
+  } catch (err) {
+    status = 'failedDescription';
+    setProblem({ code: err instanceof BookingValidationError ? err.code : 'modelError' });
+  } finally {
+    scoringMode = '';
+    renderAvailability();
+    renderResult();
+  }
+  if (problem) error.focus();
+  else if (!baselineBooking && window.matchMedia('(max-width: 740px)').matches) showResult();
+}
+
+trySample.addEventListener('click', async () => {
+  if (trySample.disabled) return;
+  if (!sample) {
+    setProblem();
+    renderAvailability();
+    if (!await loadSample()) {
+      error.focus();
+      return;
+    }
+  }
+  const baseline = parseBooking({ ...sample, lead_time: 1 });
+  runPrediction({ ...baseline, lead_time: 90 }, baseline);
+});
+
+form.addEventListener('submit', event => {
   event.preventDefault();
   if (submit.disabled) return;
-  setProblem();
   const values = Object.fromEntries(new FormData(form));
   for (const key of textChoices.keys()) values[key] = canonicalValue(lang, key, values[key]);
   let booking;
@@ -198,31 +321,23 @@ form.addEventListener('submit', async event => {
     setProblem(err);
     return;
   }
-  lastScore = undefined;
-  busy = true;
-  renderAvailability();
-  renderResult();
-  try {
-    const data = await scoreBooking(booking);
-    lastScore = { data, booking, prediction: formatPrediction(data ?? {}) };
-  } catch (err) {
-    status = 'failedDescription';
-    setProblem({ code: err instanceof BookingValidationError ? err.code : 'modelError' });
-  } finally {
-    busy = false;
-    renderAvailability();
-    renderResult();
-  }
-  if (lastScore && window.matchMedia('(max-width: 740px)').matches) result.focus();
+  runPrediction(booking);
 });
 
-applyLanguage(lang);
-try {
-  const response = await fetch('booking.json');
-  if (!response.ok) throw new Error();
-  sample = await response.json();
-  resetBooking();
-  renderAvailability();
-} catch {
-  setProblem({ code: 'sampleError' });
+async function loadSample() {
+  try {
+    const response = await fetch('booking.json');
+    if (!response.ok) throw new Error();
+    sample = parseBooking(await response.json());
+    resetBooking();
+    return true;
+  } catch {
+    setProblem({ code: 'sampleError' });
+    return false;
+  } finally {
+    renderAvailability();
+  }
 }
+
+applyLanguage(lang);
+await loadSample();

@@ -50,6 +50,11 @@ const finalists = [
   { id: 'mlp', auc: 0.8130 },
 ];
 
+const heldOut = [
+  { label: 'blend', auc: 0.8040 },
+  { label: 'treesAlone', auc: 0.7961 },
+];
+
 const messages = {
   en: {
     title: 'How the model was chosen',
@@ -60,16 +65,17 @@ const messages = {
     whyBody: 'They catch different cases. Among bookings that either Extra Trees or MLP got wrong in validation, both got the same booking wrong 56.2% of the time. The overlap was 89.2% for Extra Trees and Random Forest. Pairing Extra Trees with MLP also produced the highest validation score.',
     comparison: 'Final model comparison',
     shortList: 'We shortlisted four models: Extra Trees, MLP, logistic regression and histogram gradient boosting. We then compared two blends on the same five validation folds.',
-    rowTitle: 'Model', score: 'Mean ROC-AUC',
+    rowTitle: 'Model', score: 'Mean validation ROC-AUC',
     blend: 'Extra Trees + MLP (50/50)', allFour: 'All four shortlisted models (equal weights)',
     trees: 'Extra Trees', mlp: 'Multilayer perceptron (MLP)', forest: 'Random forest', svm: 'Linear SVM',
     logistic: 'Logistic regression', sgd: 'Logistic regression (SGD)', boost: 'Histogram gradient boosting', bayes: 'Gaussian naïve Bayes',
     guide: 'A higher ROC-AUC means the model more often ranks a cancelled booking as riskier than a booking that was kept.',
-    testTitle: 'Performance on later bookings',
-    testBody: 'After choosing the blend, we tested it on 17,088 later bookings held out from model selection. Its ROC-AUC was 0.8040, compared with 0.7961 for Extra Trees alone.',
-    versionsTitle: 'Compare the three versions of each model',
+    testTitle: 'Performance on held-out bookings',
+    treesAlone: 'Extra Trees alone',
+    testBody: 'We tested both models on the same 17,088 later bookings, held out from model selection.',
+    versionsTitle: 'Compare all 24 model variants',
     version: 'Version', precision: 'Precision', recall: 'Recall', bestInFamily: 'Family best', selected: 'In ensemble',
-    legend: 'Each family’s highest mean ROC-AUC is highlighted. Blue marks a family winner. Red marks the two winners combined in the final model.',
+    legend: '“Family best” marks the highest mean validation ROC-AUC in each family. The two winners used in the final model are labeled “In ensemble”.',
     versionGuide: 'V0 uses the original inputs. V1 removes the domestic-guest indicator but keeps country. V2 adds the estimated stay value (nightly rate × nights) to V1.',
     metricGuide: 'All scores are five-fold validation means. Precision measures how many predicted cancellations actually cancelled. Recall measures how many actual cancellations the model identified.',
     tieNote: 'Linear SVM V0 and V1 both round to 0.8021. We ranked the unrounded ROC-AUC and kept the earlier version for exact ties.',
@@ -85,16 +91,17 @@ const messages = {
     whyBody: 'Leurs erreurs diffèrent. Parmi les réservations mal classées par Extra Trees ou par le MLP en validation, les deux se trompaient sur la même réservation dans 56,2 % des cas. Ce taux atteignait 89,2 % pour Extra Trees et la forêt aléatoire. Le duo Extra Trees et MLP a aussi obtenu le meilleur score de validation.',
     comparison: 'Comparaison finale',
     shortList: 'Nous avons retenu quatre modèles : Extra Trees, MLP, régression logistique et boosting par gradient sur histogrammes. Nous avons ensuite comparé deux combinaisons sur les mêmes cinq périodes de validation.',
-    rowTitle: 'Modèle', score: 'ROC-AUC moyenne',
+    rowTitle: 'Modèle', score: 'ROC-AUC moyenne en validation',
     blend: 'Extra Trees + MLP (50/50)', allFour: 'Les quatre modèles retenus (poids égaux)',
     trees: 'Extra Trees', mlp: 'Perceptron multicouche (MLP)', forest: 'Forêt aléatoire', svm: 'SVM linéaire',
     logistic: 'Régression logistique', sgd: 'Régression logistique (SGD)', boost: 'Boosting par gradient sur histogrammes', bayes: 'Bayes naïf gaussien',
     guide: 'Une ROC-AUC plus élevée signifie que le modèle attribue plus souvent un risque supérieur à une réservation annulée qu’à une réservation maintenue.',
-    testTitle: 'Résultats sur des réservations ultérieures',
-    testBody: 'Après avoir choisi la combinaison, nous l’avons testée sur 17 088 réservations ultérieures, gardées à part pendant la sélection. Sa ROC-AUC atteint 0,8040, contre 0,7961 pour Extra Trees seul.',
-    versionsTitle: 'Comparer les trois versions de chaque modèle',
+    testTitle: 'Résultats sur le jeu de test',
+    treesAlone: 'Extra Trees seul',
+    testBody: 'Les deux modèles ont été testés sur les mêmes 17 088 réservations ultérieures, tenues à l’écart pendant la sélection.',
+    versionsTitle: 'Comparer les 24 variantes de modèles',
     version: 'Version', precision: 'Précision', recall: 'Rappel', bestInFamily: 'Meilleure version', selected: 'Dans le modèle final',
-    legend: 'La meilleure ROC-AUC moyenne de chaque famille est mise en évidence. Le bleu indique la meilleure version d’une famille. Le rouge distingue les deux versions retenues pour le modèle final.',
+    legend: 'La mention « Meilleure version » indique la meilleure ROC-AUC moyenne en validation de chaque famille. Les deux versions retenues portent la mention « Dans le modèle final ».',
     versionGuide: 'V0 utilise les variables initiales. V1 conserve le pays et retire l’indicateur de clientèle nationale. V2 ajoute à V1 la valeur estimée du séjour (tarif par nuit × nombre de nuits).',
     metricGuide: 'Les scores sont les moyennes des cinq périodes de validation. La précision mesure la part des annulations prédites qui ont réellement eu lieu. Le rappel mesure la part des annulations réelles que le modèle a détectées.',
     tieNote: 'Pour le SVM linéaire, les scores de V0 et de V1 s’arrondissent tous deux à 0,8021. Le classement utilise les scores avant arrondissement. En cas d’égalité exacte, la première version est retenue.',
@@ -110,16 +117,17 @@ const messages = {
     whyBody: '它们容易判断错的订单不同。在验证集上，只看 Extra Trees 或 MLP 至少有一个判断错的订单，两者都判断错的占 56.2%。换成 Extra Trees 和随机森林，错误重合率达到 89.2%。实际比较后，Extra Trees 与 MLP 的组合也取得了最高验证分数。',
     comparison: '最终模型对比',
     shortList: '入围的四个模型是 Extra Trees、MLP、逻辑回归和直方图梯度提升。我们在相同的五轮验证中比较了两种组合。',
-    rowTitle: '模型', score: '平均 ROC-AUC',
+    rowTitle: '模型', score: '平均验证 ROC-AUC',
     blend: 'Extra Trees + MLP（各占 50%）', allFour: '四个入围模型（各占 25%）',
     trees: '极端随机树（Extra Trees）', mlp: '多层感知机（MLP）', forest: '随机森林', svm: '线性支持向量机',
     logistic: '逻辑回归', sgd: '逻辑回归（随机梯度下降）', boost: '直方图梯度提升', bayes: '高斯朴素贝叶斯',
     guide: 'ROC-AUC 越高，说明从实际取消和保留的订单中各取一笔时，模型越能把较高的风险分给实际取消的那笔。',
-    testTitle: '在后续订单上的表现',
-    testBody: '选定组合后，我们用未参与选型的 17,088 笔后续订单做最终测试。双模型组合的 ROC-AUC 为 0.8040，单用 Extra Trees 为 0.7961。',
-    versionsTitle: '每类模型的三个版本，哪个表现最好？',
+    testTitle: '留出测试集表现',
+    treesAlone: '仅使用 Extra Trees',
+    testBody: '两个模型使用同一批 17,088 笔较晚的订单进行测试。这批订单未参与模型选择。',
+    versionsTitle: '比较全部 24 个模型变体',
     version: '版本', precision: '精确率', recall: '召回率', bestInFamily: '组内最佳', selected: '入选集成',
-    legend: '每类模型按平均 ROC-AUC 选出最佳版本。蓝色表示组内最佳，红色表示该版本还入选了最终集成。',
+    legend: '每类模型按平均验证 ROC-AUC 选出最佳版本。表中以“组内最佳”标出各组优胜者，其中被最终模型采用的两个版本标为“入选集成”。',
     versionGuide: 'V0 使用原始特征。V1 保留客人所在国家，去掉“是否为本国客人”。V2 在 V1 上加入预计住宿金额（每晚房价 × 入住晚数）。',
     metricGuide: '各项分数均为五轮验证的平均值。精确率看“被预测会取消的订单里，有多少真的取消了”。召回率看“所有实际取消的订单里，模型找出了多少”。',
     tieNote: '线性 SVM 的 V0 和 V1 显示出来都是 0.8021。排名使用未四舍五入的 ROC-AUC，完全相同时选较早版本。',
@@ -150,6 +158,10 @@ export function renderModelStudy(lang = 'en') {
   if (!section) return;
   const copy = messages[lang] ?? messages.en;
   const formatter = new Intl.NumberFormat(lang, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  const variantsOpen = section.querySelector('.version-study')?.open ?? false;
+  const heldOutMetrics = heldOut.map(({ label, auc }) =>
+    `<div><dt>${copy[label]}</dt><dd>${formatter.format(auc)}</dd></div>`
+  ).join('');
   const members = new Set(['trees', 'mlp']);
   const comparison = finalists.map(({ id, auc }) => {
     const family = families.find(candidate => candidate.id === id);
@@ -162,22 +174,11 @@ export function renderModelStudy(lang = 'en') {
   ).join('');
 
   section.innerHTML = `
-    <header class="study-heading">
-      <h2 id="models-title">${copy.title}</h2>
-      <p>${copy.intro}</p>
-    </header>
-    <section class="version-study" aria-labelledby="versions-heading">
-      <h3 id="versions-heading">${copy.versionsTitle}</h3>
-      <p>${copy.versionGuide}</p>
-      <p class="version-legend" id="version-legend">${copy.legend}</p>
-      <div class="version-scroll" tabindex="0" role="region" aria-labelledby="versions-heading">
-        <table class="version-table" aria-labelledby="versions-heading" aria-describedby="version-legend">
-          <thead><tr><th scope="col">${copy.rowTitle}</th><th scope="col">${copy.version}</th><th scope="col">ROC-AUC</th><th scope="col">${copy.precision}</th><th scope="col">${copy.recall}</th></tr></thead>
-          ${familyRows}
-        </table>
-      </div>
-      <p class="study-note version-guide">${copy.tieNote}</p>
-      <p class="study-note version-guide">${copy.metricGuide}</p>
+    <header class="study-heading"><h2 id="models-title">${copy.title}</h2></header>
+    <section class="study-result" aria-labelledby="test-title">
+      <div><h3 id="test-title">${copy.testTitle} · ROC-AUC</h3><p>${copy.testBody}</p></div>
+      <dl class="study-metrics" aria-labelledby="test-title">${heldOutMetrics}</dl>
+      <p class="study-note">${copy.guide}</p>
     </section>
     <div class="study-columns">
       <div class="study-explainer">
@@ -190,9 +191,21 @@ export function renderModelStudy(lang = 'en') {
           <thead><tr><th scope="col">${copy.rowTitle}</th><th scope="col">${copy.score}</th></tr></thead>
           <tbody>${comparison}</tbody>
         </table>
-        <p class="study-note">${copy.guide}</p>
       </div>
     </div>
-    <div class="study-result"><h3>${copy.testTitle}</h3><p>${copy.testBody}</p></div>
+    <details class="version-study"${variantsOpen ? ' open' : ''}>
+      <summary id="versions-heading">${copy.versionsTitle}</summary>
+      <p>${copy.intro}</p>
+      <p>${copy.versionGuide}</p>
+      <p class="version-legend" id="version-legend">${copy.legend}</p>
+      <div class="version-scroll" tabindex="0" role="region" aria-labelledby="versions-heading">
+        <table class="version-table" aria-labelledby="versions-heading" aria-describedby="version-legend">
+          <thead><tr><th scope="col">${copy.rowTitle}</th><th scope="col">${copy.version}</th><th scope="col">ROC-AUC</th><th scope="col">${copy.precision}</th><th scope="col">${copy.recall}</th></tr></thead>
+          ${familyRows}
+        </table>
+      </div>
+      <p class="study-note version-guide">${copy.tieNote}</p>
+      <p class="study-note version-guide">${copy.metricGuide}</p>
+    </details>
     <a class="study-source" href="${notebookUrl}">${copy.source}</a>`;
 }
