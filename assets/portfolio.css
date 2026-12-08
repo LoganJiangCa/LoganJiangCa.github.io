@@ -117,10 +117,12 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 }
 .planet-map { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .profile-panel {
-  position: relative; container-type: inline-size; width: 100%; min-width: 0;
+  position: relative; isolation: isolate; container-type: inline-size; width: 100%; min-width: 0;
   min-height: 30rem; aspect-ratio: 1;
   --orbit-x: 33%;
-  --orbit-y: 34%;
+  --orbit-y: 40%;
+  --view-pitch: 30deg;
+  --view-roll: -11deg;
   scroll-margin-top: 5rem;
 }
 .profile-sectors {
@@ -131,15 +133,15 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 .profile-specialisms {
   --planet-bright: #ffe6c5; --planet-mid: #f1b57e; --planet-dark: #b57355;
   --planet-ink: #562e21; --track: #c49875; --moon: #bc734a;
-  --count: 3; --start: .58; --year: 152s; --orbit-y: 39%;
+  --count: 3; --start: .58; --year: 152s; --orbit-y: 47%; --view-roll: -9deg;
 }
 .profile-focus {
   --planet-bright: #d5f1de; --planet-mid: #95ccb5; --planet-dark: #598c82;
   --planet-ink: #17483d; --track: #81ac9d; --moon: #4a8e78;
-  --count: 8; --start: .74; --year: 164s; --orbit-y: 41%;
+  --count: 8; --start: .74; --year: 164s; --orbit-y: 49%; --view-roll: -10deg;
 }
 .profile-panel:not(:last-child)::after {
-  content: ""; position: absolute; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: 50%; left: 50%; width: 100%; height: 2rem;
   border-bottom: 2px solid #92b1c0; border-radius: 0 0 50% 50%;
 }
@@ -150,25 +152,39 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%;
   display: grid; place-items: center; width: 30%; aspect-ratio: 1; border-radius: 50%;
   background:
-    radial-gradient(ellipse at 27% 19%, #ffffff86, transparent 40%),
-    radial-gradient(circle at 36% 29%, var(--planet-bright), var(--planet-mid) 58%, var(--planet-dark) 100%);
-  box-shadow: inset -3px -4px 9px #233e5423, 0 0 0 1px #243d4816, 0 7px 15px #354b671c;
-}
-.profile-panel-heading::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    radial-gradient(ellipse 75% 83% at 27% 22%, transparent 56%, #243a4a0a 74%, #152c414d 100%),
+    radial-gradient(ellipse 34% 27% at 28% 22%, #ffffff94, transparent 100%),
+    var(--planet-bands, linear-gradient(transparent, transparent)),
+    radial-gradient(ellipse 106% 108% at 26% 21%, var(--planet-bright) 4%, var(--planet-mid) 54%, var(--planet-dark) 91%);
+  box-shadow: inset 2px 3px 5px #ffffff73, inset -4px -6px 9px #18324826,
+              1px 2px 3px #243b491c, 6px 10px 14px -5px #263d483d;
+  text-shadow: 0 1px 2px #fff9;
 }
 .profile-sectors .profile-panel-heading::before {
-  background: radial-gradient(ellipse at 70% 18%, #6497cc40 0 5%, transparent 6%),
-              radial-gradient(ellipse at 81% 27%, #6295ce35 0 3%, transparent 4%),
-              radial-gradient(ellipse at 21% 73%, #527fb32f 0 8%, transparent 9%);
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 7.5% 5.8% at 26% 24%, #6b98c75e 52%, #b8d5eb66 79%, transparent 100%),
+    radial-gradient(ellipse 8% 6% at 26.8% 25.5%, #f3fbffd6 66%, transparent 100%),
+    radial-gradient(ellipse 4.5% 3.6% at 38% 15%, #6895c259 53%, #c8e0f966 78%, transparent 100%),
+    radial-gradient(ellipse 7.7% 5.4% at 74% 74%, #3a618f63 58%, #9ab9d15c 85%, transparent 100%),
+    radial-gradient(ellipse 4.7% 3.4% at 63% 83%, #54779f59 60%, #a9c6de73 84%, transparent 100%);
+}
+.profile-specialisms .profile-panel-heading {
+  --planet-bands: linear-gradient(163deg, transparent 10%, #fff0d73d 12% 16%, transparent 19% 73%, #b87f6340 76% 80%, transparent 83%);
+}
+.profile-specialisms .profile-panel-heading::before,
+.profile-specialisms .profile-panel-heading::after {
+  content: ""; position: absolute; z-index: -1; inset: -25%; rotate: -20deg; pointer-events: none;
+  background: radial-gradient(ellipse 48% 17% at 50% 52%, transparent 72%, #ba8765 74% 79%,
+              #f7d8ad 81% 87%, #bb926e 89% 91%, #e8c197 93% 97%, #b99878 99%, transparent 100%);
 }
 .profile-specialisms .profile-panel-heading::before {
-  inset: 32% -11%; rotate: -19deg; border: 3px solid #c48759;
-  border-top-color: #b16f4c40; border-radius: 50%;
+  mask-image: radial-gradient(circle closest-side, transparent 66.3%, black 67.2%);
 }
-.profile-focus .profile-panel-heading::before {
-  background: linear-gradient(161deg, transparent 17%, #ffffff36 18% 22%, transparent 23% 68%,
-                    #5a96863d 69% 73%, #ffffff2e 74% 78%, transparent 79%);
+.profile-specialisms .profile-panel-heading::after { clip-path: inset(52% 0 0); }
+.profile-focus .profile-panel-heading {
+  --planet-bands: radial-gradient(ellipse 110% 71% at 17% -29%, transparent 70%, #e2fae973 72% 79%, transparent 82%),
+                  radial-gradient(ellipse 119% 73% at 30% 1%, transparent 88%, #457f7145 91% 96%, #d6f1db66 98% 102%, transparent 105%);
 }
 .profile-panel-heading h3 {
   position: relative; margin: 0; color: var(--planet-ink);
@@ -177,21 +193,26 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 }
 .profile-panel-heading h3:lang(fr) { font-size: clamp(.82rem, 4.3cqi, 1.14rem); }
 .profile-focus h3:lang(zh) { font-size: clamp(.82rem, 4.75cqi, 1.2rem); white-space: nowrap; }
-.profile-orbit { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.profile-orbit {
+  position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;
+  transform: skewY(var(--view-roll)) rotateX(var(--view-pitch));
+}
 .profile-orbit::before {
   content: ""; position: absolute; inset: calc(50% - var(--orbit-y)) calc(50% - var(--orbit-x));
-  border: 1px dashed var(--track); border-radius: 50%; pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--track) 68%, transparent);
+  border-bottom: 2px solid var(--track); border-radius: 50%; pointer-events: none;
 }
 .profile-orbit li {
   position: absolute; inset: 0 auto auto 0; z-index: 2;
   width: max-content; max-width: 30.5%;
   offset-path: ellipse(var(--orbit-x) var(--orbit-y) at 50% 50%);
   offset-anchor: center; offset-rotate: 0deg;
-  animation: profile-revolution var(--year) linear infinite paused;
+  animation: profile-revolution var(--year) linear infinite paused,
+             satellite-depth var(--year) ease-in-out infinite paused;
   animation-delay: calc(-1 * var(--year) * (var(--start) + var(--i) / var(--count)));
 }
 .profile-focus li { max-width: min(30.5%, 6.4rem); }
-.profile-specialisms li { animation-name: profile-industry-revolution; }
+.profile-specialisms li { animation-name: profile-industry-revolution, satellite-depth; }
 .profile-orbit li:nth-child(1) { --i: 0; }
 .profile-orbit li:nth-child(2) { --i: 1; }
 .profile-orbit li:nth-child(3) { --i: 2; }
@@ -201,6 +222,23 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 .profile-orbit li:nth-child(7) { --i: 6; }
 .profile-orbit li:nth-child(8) { --i: 7; }
 [data-orbit-paused="false"] .profile-orbit li { animation-play-state: running; }
+@property --satellite-depth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --satellite-yaw {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+/* Face the viewer at the front and turn inward along either side of the orbit. */
+@keyframes satellite-depth {
+  0%, 100% { --satellite-depth: 0; --satellite-yaw: -19deg; }
+  25% { --satellite-depth: .72; --satellite-yaw: 0deg; }
+  50% { --satellite-depth: 0; --satellite-yaw: 19deg; }
+  75% { --satellite-depth: -1; --satellite-yaw: 0deg; }
+}
 @keyframes profile-revolution { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 /* Long industry names can use the open space above and below their planet. */
 @keyframes profile-industry-revolution {
@@ -226,8 +264,14 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 
 .satellite-label {
   position: relative; display: block; padding: .43em .46em .36em;
+  /* Turn the label partway back toward the reader while its moon orbits in depth. */
+  transform: scaleY(calc(1 / cos(var(--view-pitch)))) skewY(calc(-1 * var(--view-roll)))
+             perspective(680px) translateZ(calc(var(--satellite-depth, 0) * 66px))
+             rotateX(calc(12deg - var(--satellite-depth, 0) * 10deg)) rotateY(var(--satellite-yaw, 0deg)) rotateZ(-2deg);
   border: 1px solid color-mix(in srgb, var(--track) 60%, #fff); border-radius: 1.45em;
-  background: #fffefb; color: #283b46; box-shadow: 0 2px 5px #2638580b;
+  background: linear-gradient(165deg, #ffffff 25%, #f5f8f8); color: #283b46;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--track) 38%, transparent),
+              2px calc(5px + 2px * var(--satellite-depth, 0)) calc(7px + 2px * var(--satellite-depth, 0)) #24394b18;
   font-family: "Orbit Rounded", ui-rounded, var(--sans); font-weight: 550;
   font-size: clamp(.81rem, 3.8cqi, .97rem); line-height: 1.18;
   text-align: center; text-wrap: balance; hyphens: auto; overflow-wrap: anywhere;
@@ -242,6 +286,11 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   content: ""; position: absolute; left: calc(50% - 5px); top: -7px; width: 10px; height: 10px;
   border-radius: 50%; background: radial-gradient(circle at 29% 24%, #eff8ff, var(--moon) 65%);
   box-shadow: 0 0 0 1px #fff9;
+}
+@media (min-width: 1040px) {
+  .planet-map { --system-step: clamp(12px, 1.55vw, 24px); padding-block: var(--system-step); }
+  .profile-sectors { top: var(--system-step); }
+  .profile-focus { bottom: var(--system-step); }
 }
 @media (max-width: 1039px) {
   .shell.profile-overview { max-width: 34rem; }
@@ -269,7 +318,8 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   .orbit-toolbar, .profile-orbit::before { display: none; }
   .profile-panel { aspect-ratio: auto; min-height: 0; padding: 20px 12px; }
   .profile-panel-heading { position: relative; top: auto; left: auto; translate: none; margin: 0 auto 20px; }
-  .profile-orbit { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+  .satellite-label { transform: none; }
+  .profile-orbit { position: static; transform: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
   .profile-orbit li { position: relative; animation: none; max-width: 100%; }
   .profile-panel:not(:last-child)::after { display: none; }
 }
@@ -462,7 +512,7 @@ article.project-card .project-card-action { background: #f3f2ec; color: var(--mu
 .credentials { margin-bottom: clamp(52px, 7vw, 88px); }
 .credentials-source, .credential-action { color: var(--blue); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
 .credentials-source { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; }
-.credential-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .credential-card { display: flex; height: 100%; flex-direction: column; border: 1px solid var(--line); border-radius: 22px; background: #fffdfa; transition: border-color 180ms ease, box-shadow 180ms ease; }
 .credential-card:hover { border-color: var(--blue); box-shadow: 0 6px 18px #26302f0d; }
 .credential-preview { display: grid; aspect-ratio: 1.85; padding: 12px; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); border-radius: 21px 21px 0 0; background: #f2f1eb; }
