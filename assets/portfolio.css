@@ -197,7 +197,11 @@ h1 { margin: 27px 0 28px; font-size: clamp(3.6rem, 6.1vw, 5.8rem); font-weight: 
 .detail-copy .micro-label::before { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--detail-accent); content: ""; }
 .detail-copy h3 { margin: 22px 0 20px; font-size: clamp(1.8rem, 2.7vw, 2.7rem); letter-spacing: -.065em; line-height: 1.22; overflow-wrap: anywhere; }
 .detail-copy p { max-width: 370px; margin: 0; color: #535e59; font-size: .91rem; line-height: 1.95; }
-.project-card-window { grid-column: 2; grid-row: 1; width: 100%; min-width: 0; overflow: hidden; border-radius: 30px; touch-action: pan-y; }
+.project-card-window { display: grid; grid-template-columns: minmax(0, 1fr); grid-column: 2; grid-row: 1; width: 100%; min-width: 0; overflow: hidden; border-radius: 30px; touch-action: pan-y; }
+.project-size-copy { display: contents; }
+.project-size-copy > *, .project-size-cards { visibility: hidden; }
+.project-size-cards { display: grid; grid-template-columns: minmax(0, 1fr); }
+.project-card-track, .project-size-cards, .project-size-cards > .project-slide { grid-area: 1 / 1; }
 .project-card-track { display: flex; width: 100%; transition: transform 640ms var(--ease); will-change: transform; }
 .project-card-track.is-instant { transition: none; }
 .project-slide { display: flex; flex: 0 0 100%; min-width: 0; align-items: stretch; padding: 16px 14px; }
@@ -210,10 +214,6 @@ article.project-card { cursor: default; }
 .project-card-label { color: var(--detail-accent); }
 .project-card-status { flex-shrink: 0; color: var(--muted); }
 .project-card-preview { display: block; width: 100%; aspect-ratio: 16 / 9; flex: 0 0 auto; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; background: #fbfbf9; }
-.project-card[href="projects/hotel-booking/"] .project-card-preview { aspect-ratio: 1717 / 740; }
-.project-card[href^="projects/aml-graph-screening/"] .project-card-preview { aspect-ratio: 593 / 308; }
-.project-card[href^="projects/insider-trading/"] .project-card-preview { aspect-ratio: 1876 / 928; }
-.project-card[href^="projects/police-academy/"] .project-card-preview { aspect-ratio: 1579 / 555; }
 .project-card-title { position: relative; min-height: 2.8em; margin: 18px 0; font-size: clamp(1.1rem, 1.55vw, 1.4rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.4; }
 .project-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 13px; border-top: 1px solid var(--line); }
 .project-card-footer > .project-card-status { display: inline-flex; align-items: center; gap: 6px; }
@@ -322,6 +322,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 3
   .section-heading { align-items: start; gap: 24px; }
   .section-heading p { max-width: 260px; font-size: .8rem; }
   .detail-wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; gap: 18px; padding: 32px 24px; border-radius: 32px; }
+  .detail-copy, .project-detail { align-self: start; }
   .detail-copy { grid-column: 1; grid-row: 1; padding: 0 8px 8px; }
   .detail-copy h3 { margin-block: 14px; font-size: 2.25rem; }
   .detail-copy p { max-width: 100%; font-size: .88rem; }

@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261207-project-alignment" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261207-equal-gallery" />
   </head>
   <body>
     <header class="topbar">
@@ -130,6 +130,7 @@
             </div>
             <div id="project-card-window" class="project-card-window" role="region" aria-roledescription="carousel" aria-label="Project gallery. Use the left and right arrow keys to browse" data-i18n-aria-label="projectGallery" tabindex="0">
               <div id="project-card-track" class="project-card-track"></div>
+              <div class="project-size-cards" aria-hidden="true" inert></div>
             </div>
             <div class="detail-controls">
               <button
@@ -163,6 +164,7 @@
               <p id="project-detail-description">Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.</p>
               <ul id="project-contributions" class="project-contributions" hidden></ul>
             </div>
+            <div class="project-size-copy" aria-hidden="true" inert></div>
           </div>
         </div>
       </section>
@@ -281,15 +283,10 @@
     <script>
       const cards = document.querySelectorAll(".portfolio-card");
       const detail = document.querySelector("#category-detail");
-      const detailKicker = document.querySelector("#detail-kicker");
-      const detailTitle = document.querySelector("#detail-title");
-      const detailDescription = document.querySelector("#detail-description");
+      const detailCopy = detail.querySelector(".detail-copy");
+      const projectDetail = document.querySelector("#project-detail");
       const projectCardWindow = document.querySelector("#project-card-window");
       const projectCardTrack = document.querySelector("#project-card-track");
-      const projectDetailTitle = document.querySelector("#project-detail-title");
-      const projectDetailDescription = document.querySelector("#project-detail-description");
-      const projectDetailLabel = document.querySelector("#project-detail-label");
-      const projectContributions = document.querySelector("#project-contributions");
       const carouselCurrent = document.querySelector("#carousel-current");
       const carouselTotal = document.querySelector("#carousel-total");
       const carouselTrack = document.querySelector("#carousel-track");
@@ -668,6 +665,116 @@
       const languageButtons = document.querySelectorAll(".language-switch button");
       const carouselAnnouncement = document.querySelector("#carousel-announcement");
 
+      function fillCategoryCopy(panel, category) {
+        panel.querySelector(".micro-label").textContent = `${languages[currentLanguage].fieldPrefix} ${category.number} / ${category.label[currentLanguage]}`;
+        panel.querySelector("h3").textContent = category.title[currentLanguage];
+        panel.querySelector("p").textContent = category.description[currentLanguage];
+      }
+
+      function fillProjectCopy(panel, category, index) {
+        const contributions = category.projectContributions?.[index]?.[currentLanguage] || [];
+        panel.querySelector(".micro-label").textContent = contributions.length
+          ? languages[currentLanguage].contributionLabel
+          : languages[currentLanguage].projectDetailLabel;
+        panel.querySelector("h4").textContent = category.topics[currentLanguage][index];
+        panel.querySelector("p").textContent = category.projectDescriptions[currentLanguage][index];
+        const list = panel.querySelector(".project-contributions");
+        list.hidden = contributions.length === 0;
+        list.replaceChildren(...contributions.map((text) => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          return item;
+        }));
+      }
+
+      function createProjectSlide(categoryKey, index, sizeOnly = false) {
+        const category = categories[categoryKey];
+        const topics = category.topics[currentLanguage];
+        const topic = topics[index];
+        const slide = document.createElement("div");
+        const destination = projectDestinations[categoryKey]?.[index];
+        const card = document.createElement(destination && !sizeOnly ? "a" : "article");
+        const top = document.createElement("div");
+        const label = document.createElement("span");
+        const number = document.createElement("span");
+        const preview = document.createElement(sizeOnly ? "div" : "img");
+        const title = document.createElement("h4");
+        const footer = document.createElement("div");
+        const status = document.createElement("span");
+        const action = document.createElement("span");
+
+        slide.className = "project-slide";
+        card.className = "project-card";
+        card.dataset.number = String(index + 1).padStart(2, "0");
+        if (destination && !sizeOnly) {
+          const supportsLanguage = destination === "projects/police-academy/index.html" || destination === "projects/aml-graph-screening/index.html";
+          card.href = supportsLanguage
+            ? `${destination}?lang=${currentLanguage === "zh-CN" ? "zh" : currentLanguage}`
+            : destination;
+          card.setAttribute("aria-label", `${topic} — ${languages[currentLanguage].openProject}`);
+        } else if (!sizeOnly) {
+          card.setAttribute("aria-disabled", "true");
+        }
+        top.className = "project-card-top";
+        label.className = "project-card-label";
+        label.textContent = category.cardLabel[currentLanguage];
+        number.className = "project-card-status";
+        number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(topics.length).padStart(2, "0")}`;
+        preview.className = "project-card-preview";
+        if (!sizeOnly) {
+          preview.src = "assets/previews/" + category.previews[index];
+          preview.alt = "";
+          preview.decoding = "async";
+        }
+        title.className = "project-card-title";
+        title.textContent = topic;
+        footer.className = "project-card-footer";
+        status.className = "project-card-status";
+        status.textContent = destination ? languages[currentLanguage].published : languages[currentLanguage].comingSoon;
+        action.className = "project-card-action";
+        action.textContent = destination
+          ? `${languages[currentLanguage].openProject} ↗`
+          : languages[currentLanguage].comingSoon;
+
+        top.append(label, number);
+        footer.append(status, action);
+        card.append(top, preview, title, footer);
+        slide.append(card);
+        return slide;
+      }
+
+      function copyForSizing(panel) {
+        const copy = panel.cloneNode(true);
+        copy.removeAttribute("id");
+        copy.removeAttribute("aria-live");
+        copy.removeAttribute("aria-atomic");
+        for (const field of copy.querySelectorAll("[id]")) {
+          field.removeAttribute("id");
+          field.removeAttribute("data-i18n");
+        }
+        return copy;
+      }
+
+      // Inert copies share the live grid cells so wrapping, zoom and fonts determine the
+      // required space before the visitor switches projects. Their previews load no images.
+      function sizeGalleryForLanguage() {
+        const cards = document.createDocumentFragment();
+        const panels = document.createDocumentFragment();
+        for (const [key, category] of Object.entries(categories)) {
+          const summary = copyForSizing(detailCopy);
+          fillCategoryCopy(summary, category);
+          panels.append(summary);
+          category.topics[currentLanguage].forEach((_, index) => {
+            cards.append(createProjectSlide(key, index, true));
+            const description = copyForSizing(projectDetail);
+            fillProjectCopy(description, category, index);
+            panels.append(description);
+          });
+        }
+        detail.querySelector(".project-size-cards").replaceChildren(cards);
+        detail.querySelector(".project-size-copy").replaceChildren(panels);
+      }
+
       function renderCategory(animate = false) {
         const category = categories[currentCategory];
         if (!category) return;
@@ -688,66 +795,17 @@
         });
 
         detail.setAttribute("data-tone", category.tone);
-        detailKicker.textContent = `${languages[currentLanguage].fieldPrefix} ${category.number} / ${category.label[currentLanguage]}`;
-        detailTitle.textContent = category.title[currentLanguage];
-        detailDescription.textContent = category.description[currentLanguage];
+        fillCategoryCopy(detailCopy, category);
 
         const topics = category.topics[currentLanguage];
         projectCardTrack.replaceChildren(
           ...[topics.length - 1, ...topics.map((_, index) => index), 0].map((index, position) => {
-            const topic = topics[index];
-            const slide = document.createElement("div");
-            const destination = projectDestinations[currentCategory]?.[index];
-            const card = document.createElement(destination ? "a" : "article");
-            const top = document.createElement("div");
-            const label = document.createElement("span");
-            const number = document.createElement("span");
-            const preview = document.createElement("img");
-            const title = document.createElement("h4");
-            const footer = document.createElement("div");
-            const status = document.createElement("span");
-            const action = document.createElement("span");
-
-            slide.className = "project-slide";
+            const slide = createProjectSlide(currentCategory, index);
             slide.dataset.projectIndex = index;
             slide.dataset.clone = String(position === 0 || position === topics.length + 1);
             slide.setAttribute("role", "group");
             slide.setAttribute("aria-roledescription", "slide");
-            slide.setAttribute("aria-label", `${index + 1} / ${topics.length}: ${topic}`);
-            card.className = "project-card";
-            card.dataset.number = String(index + 1).padStart(2, "0");
-            if (destination) {
-              const supportsLanguage = destination === "projects/police-academy/index.html" || destination === "projects/aml-graph-screening/index.html";
-              card.href = supportsLanguage
-                ? `${destination}?lang=${currentLanguage === "zh-CN" ? "zh" : currentLanguage}`
-                : destination;
-              card.setAttribute("aria-label", `${topic} — ${languages[currentLanguage].openProject}`);
-            } else {
-              card.setAttribute("aria-disabled", "true");
-            }
-            top.className = "project-card-top";
-            label.className = "project-card-label";
-            label.textContent = category.cardLabel[currentLanguage];
-            number.className = "project-card-status";
-            number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(topics.length).padStart(2, "0")}`;
-            preview.className = "project-card-preview";
-            preview.src = "assets/previews/" + category.previews[index];
-            preview.alt = "";
-            preview.decoding = "async";
-            title.className = "project-card-title";
-            title.textContent = topic;
-            footer.className = "project-card-footer";
-            status.className = "project-card-status";
-            status.textContent = destination ? languages[currentLanguage].published : languages[currentLanguage].comingSoon;
-            action.className = "project-card-action";
-            action.textContent = destination
-              ? `${languages[currentLanguage].openProject} ↗`
-              : languages[currentLanguage].comingSoon;
-
-            top.append(label, number);
-            footer.append(status, action);
-            card.append(top, preview, title, footer);
-            slide.append(card);
+            slide.setAttribute("aria-label", `${index + 1} / ${topics.length}: ${topics[index]}`);
             return slide;
           })
         );
@@ -763,7 +821,7 @@
         positionTrack(true);
         syncCarousel();
         if (animate && !reducedMotion.matches && typeof projectCardWindow.animate === "function") {
-          categoryAnimations = [detail.querySelector(".detail-copy"), projectCardWindow, detail.querySelector("#project-detail"), detail.querySelector(".detail-controls")].map((element, index) =>
+          categoryAnimations = [detailCopy, projectCardWindow, projectDetail, detail.querySelector(".detail-controls")].map((element, index) =>
             element.animate(
               [{ opacity: .15, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
               { duration: 460, delay: index * 45, easing: "cubic-bezier(.22,.72,.16,1)", fill: "backwards" }
@@ -782,18 +840,7 @@
           button.style.visibility = singleProject ? "hidden" : "";
         });
         projectCardWindow.setAttribute("aria-label", singleProject ? languages[currentLanguage].singleProjectGallery : languages[currentLanguage].projectGallery);
-        projectDetailTitle.textContent = topics[currentProject];
-        projectDetailDescription.textContent = category.projectDescriptions[currentLanguage][currentProject];
-        const contributions = category.projectContributions?.[currentProject]?.[currentLanguage] || [];
-        projectDetailLabel.textContent = contributions.length
-          ? languages[currentLanguage].contributionLabel
-          : languages[currentLanguage].projectDetailLabel;
-        projectContributions.hidden = contributions.length === 0;
-        projectContributions.replaceChildren(...contributions.map((text) => {
-          const item = document.createElement("li");
-          item.textContent = text;
-          return item;
-        }));
+        fillProjectCopy(projectDetail, category, currentProject);
         projectCardTrack.querySelectorAll(".project-slide").forEach((slide) => {
           const active = Number(slide.dataset.projectIndex) === currentProject && slide.dataset.clone !== "true";
           slide.setAttribute("aria-hidden", String(!active));
@@ -923,6 +970,7 @@
         languageButtons.forEach((button) => {
           button.setAttribute("aria-pressed", String(button.dataset.language === language));
         });
+        sizeGalleryForLanguage();
         renderCategory();
       }
 
