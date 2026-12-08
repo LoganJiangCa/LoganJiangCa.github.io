@@ -78,7 +78,7 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 .language-switch button { min-width: 33px; min-height: 30px; padding: 0 7px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font-family: var(--mono); font-size: .65rem; font-weight: 700; cursor: pointer; transition: background 200ms ease, color 200ms ease; }
 .language-switch button[aria-pressed="true"] { background: var(--ink); color: white; }
 
-/* Each topic has one heading at the center; its list follows the outer ring. */
+/* The three topics share a footprint, each with its own silhouette and label positions. */
 .profile-overview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -93,12 +93,17 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   inline-size: 100%;
   max-inline-size: 27rem;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--profile-contour);
   background: radial-gradient(circle at 50% 45%, #fffdf8 20%, var(--orbit-wash) 93%);
   border: 1px solid var(--orbit-rim);
   scroll-margin-top: 5rem;
 }
 .profile-sectors {
+  --profile-contour: 28% 62% 37% 32% / 44% 33% 58% 32%;
+  --track-inset: 12% 9% 14% 11%;
+  --track-tilt: -7deg;
+  --accent-a: 21% 16%;
+  --accent-b: 79% 81%;
   --orbit-wash: #e9f1ff;
   --orbit-rim: #becfee;
   --orbit-hub: #d8e6ff;
@@ -106,6 +111,11 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   --orbit-dot: #658ed9;
 }
 .profile-specialisms {
+  --profile-contour: 52% 25% 38% 24% / 27% 39% 28% 52%;
+  --track-inset: 13% 12% 11% 12%;
+  --track-tilt: 9deg;
+  --accent-a: 36% 10%;
+  --accent-b: 85% 70%;
   --orbit-wash: #ffeedf;
   --orbit-rim: #edcdb1;
   --orbit-hub: #ffe0c7;
@@ -114,6 +124,11 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   --hub-width: 38%;
 }
 .profile-focus {
+  --profile-contour: 33% 56% 26% 62% / 54% 32% 54% 35%;
+  --track-inset: 12% 11% 12% 13%;
+  --track-tilt: -11deg;
+  --accent-a: 18% 18%;
+  --accent-b: 74% 89%;
   --orbit-wash: #e9f5ee;
   --orbit-rim: #bfd9cb;
   --orbit-hub: #d7eddf;
@@ -124,18 +139,19 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
 .profile-panel::before, .profile-panel::after {
   content: "";
   position: absolute;
-  border-radius: 50%;
+  border-radius: var(--profile-contour);
   pointer-events: none;
 }
 .profile-panel::before {
-  inset: 13%;
+  inset: var(--track-inset);
+  rotate: var(--track-tilt);
   border: 1px dashed var(--orbit-rim);
 }
 .profile-panel::after {
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle at 23% 13%, var(--orbit-dot) 0 3px, transparent 3.6px),
-              radial-gradient(circle at 77% 87%, var(--orbit-dot) 0 2px, transparent 2.6px);
+  background: radial-gradient(circle at var(--accent-a), var(--orbit-dot) 0 3px, transparent 3.6px),
+              radial-gradient(circle at var(--accent-b), var(--orbit-dot) 0 2px, transparent 2.6px);
 }
 .profile-panel-heading {
   position: absolute;
@@ -145,10 +161,10 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   place-items: center;
   inline-size: var(--hub-width, 36%);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: var(--profile-contour);
   padding: 5px;
   background: var(--orbit-hub);
-  box-shadow: 0 0 0 5px #fffaf280, 0 0 0 6px var(--orbit-rim);
+  box-shadow: 2px 3px 0 #fffaf2cc, 3px 4px 0 var(--orbit-rim);
 }
 .profile-panel-heading h3 {
   margin: 0;
@@ -192,32 +208,32 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-.profile-sectors li:nth-child(1) { --x: 50%; --y: 13%; --label-width: 52%; }
-.profile-sectors li:nth-child(2) { --x: 80%; --y: 31%; }
-.profile-sectors li:nth-child(3) { --x: 80%; --y: 69%; }
-.profile-sectors li:nth-child(4) { --x: 50%; --y: 87%; --label-width: 52%; }
-.profile-sectors li:nth-child(5) { --x: 20%; --y: 69%; }
-.profile-sectors li:nth-child(6) { --x: 20%; --y: 31%; }
+.profile-sectors li:nth-child(1) { --x: 42%; --y: 13%; --label-width: 52%; }
+.profile-sectors li:nth-child(2) { --x: 80%; --y: 30%; }
+.profile-sectors li:nth-child(3) { --x: 80%; --y: 65%; }
+.profile-sectors li:nth-child(4) { --x: 54%; --y: 88%; --label-width: 52%; }
+.profile-sectors li:nth-child(5) { --x: 22%; --y: 74%; }
+.profile-sectors li:nth-child(6) { --x: 21%; --y: 27%; }
 
 .profile-specialisms li { --label-width: 41%; }
-.profile-specialisms li:nth-child(1) { --x: 25%; --y: 22%; }
-.profile-specialisms li:nth-child(2) { --x: 75%; --y: 22%; }
-.profile-specialisms li:nth-child(3) { --x: 50%; --y: 84%; --label-width: 68%; }
+.profile-specialisms li:nth-child(1) { --x: 25%; --y: 23.5%; }
+.profile-specialisms li:nth-child(2) { --x: 70%; --y: 20%; }
+.profile-specialisms li:nth-child(3) { --x: 49%; --y: 84%; --label-width: 68%; }
 
 .profile-focus li { --label-width: var(--focus-label-width, 30%); }
-.profile-focus li:nth-child(1) { --x: 50%; --y: 12%; }
-.profile-focus li:nth-child(2) { --x: 76%; --y: 24%; }
-.profile-focus li:nth-child(3) { --x: 83%; --y: 50%; }
-.profile-focus li:nth-child(4) { --x: 76%; --y: 76%; }
-.profile-focus li:nth-child(5) { --x: 50%; --y: 88%; --label-width: 46%; }
-.profile-focus li:nth-child(6) { --x: 24%; --y: 76%; }
-.profile-focus li:nth-child(7) { --x: 17%; --y: 50%; }
-.profile-focus li:nth-child(8) { --x: 24%; --y: 24%; }
+.profile-focus li:nth-child(1) { --x: 45%; --y: 11%; }
+.profile-focus li:nth-child(2) { --x: 76%; --y: 23%; }
+.profile-focus li:nth-child(3) { --x: 83%; --y: 47%; }
+.profile-focus li:nth-child(4) { --x: 77%; --y: 72%; }
+.profile-focus li:nth-child(5) { --x: 48%; --y: 88%; --label-width: 46%; }
+.profile-focus li:nth-child(6) { --x: 23%; --y: 75%; }
+.profile-focus li:nth-child(7) { --x: 17%; --y: 52%; }
+.profile-focus li:nth-child(8) { --x: 23%; --y: 28%; }
 
 @container (max-width: 350px) {
   .profile-orbit { --focus-label-width: 32%; }
   .profile-orbit li { padding-inline: .3em; }
-  .profile-focus li:nth-child(4), .profile-focus li:nth-child(6) { --y: 73%; }
+  .profile-focus li:nth-child(6) { --y: 73%; }
   .profile-focus li:nth-child(5) { --y: 90%; }
 }
 @media (min-width: 680px) and (max-width: 1079px) {
