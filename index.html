@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-project-links-2" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-featured-titles" />
   </head>
   <body>
     <header class="topbar">
@@ -44,9 +44,27 @@
             <span class="copy-compact" lang="zh-CN">分析交易风险，用预测模型辅助决策。</span>
           </p>
           <ul class="hero-projects" aria-label="Featured projects" data-i18n-aria-label="featuredProjects">
-            <li><a href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/" aria-label="Data Analysis — Hotel Booking Cancellation Prediction (Deep Learning)" data-i18n-aria-label="heroHotelLink"><span data-i18n="heroHotel">Data Analysis</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="projects/aml/index.html" data-project-destination="projects/aml/index.html" aria-label="AML — Anti-Money Laundering Detection Platform Model" data-i18n-aria-label="heroRulesLink"><span data-i18n="heroRules">AML</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html" aria-label="Solution Consulting — Police Academy Big Data Practical Training Platform" data-i18n-aria-label="heroPoliceLink"><span data-i18n="heroPolice">Solution Consulting</span><span aria-hidden="true">→</span></a></li>
+            <li>
+              <a href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/" data-project-category="ml">
+                <strong class="featured-project-title" data-i18n="heroHotel">Data Analysis</strong>
+                <span class="featured-project-name">Hotel Booking Cancellation Prediction (Deep Learning)</span>
+                <span class="featured-project-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/aml/index.html" data-project-destination="projects/aml/index.html" data-project-category="aml">
+                <strong class="featured-project-title" data-i18n="heroRules">AML</strong>
+                <span class="featured-project-name">Anti-Money Laundering Detection Platform Model</span>
+                <span class="featured-project-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html" data-project-category="consulting">
+                <strong class="featured-project-title" data-i18n="heroPolice">Solution Consulting</strong>
+                <span class="featured-project-name">Police Academy Big Data Practical Training Platform</span>
+                <span class="featured-project-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
           </ul>
           <div class="hero-actions">
             <a class="button-primary" href="#work"><span data-i18n="heroCta">Explore the work</span> <span aria-hidden="true">↓</span></a>
@@ -333,11 +351,8 @@
           heroIntro: "我分析交易风险、预测业务结果，并把模型做成可交互的决策工具。",
           featuredProjects: "代表项目",
           heroHotel: "数据分析",
-          heroHotelLink: "数据分析 — 酒店预订取消预测（深度学习）",
-          heroRules: "反洗钱",
-          heroRulesLink: "反洗钱 — 反洗钱检测平台模型",
+          heroRules: "AML",
           heroPolice: "解决方案咨询",
-          heroPoliceLink: "解决方案咨询 — 警校大数据实战训练平台",
           heroCta: "探索作品集",
           heroAbout: "了解这个作品集",
           signatureCaption: "让复杂问题变得清晰。",
@@ -397,11 +412,8 @@
           heroIntro: "I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.",
           featuredProjects: "Featured projects",
           heroHotel: "Data Analysis",
-          heroHotelLink: "Data Analysis — Hotel Booking Cancellation Prediction (Deep Learning)",
           heroRules: "AML",
-          heroRulesLink: "AML — Anti-Money Laundering Detection Platform Model",
           heroPolice: "Solution Consulting",
-          heroPoliceLink: "Solution Consulting — Police Academy Big Data Practical Training Platform",
           heroCta: "Explore the work",
           heroAbout: "About this portfolio",
           signatureCaption: "Make complex ideas clear.",
@@ -461,11 +473,8 @@
           heroIntro: "J’analyse les risques liés aux transactions, je prévois les résultats de l’activité et je crée des outils interactifs d’aide à la décision à partir de ces modèles.",
           featuredProjects: "Projets à découvrir",
           heroHotel: "Analyse de données",
-          heroHotelLink: "Analyse de données — Prédiction des annulations de réservations hôtelières (apprentissage profond)",
-          heroRules: "LBC / AML",
-          heroRulesLink: "LBC / AML — Modèle de plateforme de détection LBC",
+          heroRules: "AML",
           heroPolice: "Conseil en solutions",
-          heroPoliceLink: "Conseil en solutions — Plateforme de formation pratique au big data pour une école de police",
           heroCta: "Découvrir les projets",
           heroAbout: "À propos du portfolio",
           signatureCaption: "Des données, des idées claires.",
@@ -1004,7 +1013,10 @@
         }
         currentLanguage = language;
         document.querySelectorAll("a[data-project-destination]").forEach((link) => {
-          link.href = localizedProjectUrl(link.dataset.projectDestination);
+          const { projectCategory, projectDestination } = link.dataset;
+          const index = projectDestinations[projectCategory].indexOf(projectDestination);
+          link.href = localizedProjectUrl(projectDestination);
+          link.querySelector(".featured-project-name").textContent = categories[projectCategory].topics[language][index];
         });
         const topics = categories[currentCategory].topics[language];
         currentProject = Math.min(currentProject, topics.length - 1);
