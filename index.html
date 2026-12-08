@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-featured-titles" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-project-contributions" />
   </head>
   <body>
     <header class="topbar">
@@ -43,52 +43,63 @@
             <span class="copy-full" data-i18n="heroIntro">I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.</span>
             <span class="copy-compact" lang="zh-CN">分析交易风险，用预测模型辅助决策。</span>
           </p>
-          <ul class="hero-projects" aria-label="Featured projects" data-i18n-aria-label="featuredProjects">
-            <li>
-              <a href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/" data-project-category="ml">
-                <strong class="featured-project-title" data-i18n="heroHotel">Data Analysis</strong>
-                <span class="featured-project-name">Hotel Booking Cancellation Prediction (Deep Learning)</span>
-                <span class="featured-project-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/aml/index.html" data-project-destination="projects/aml/index.html" data-project-category="aml">
-                <strong class="featured-project-title" data-i18n="heroRules">AML</strong>
-                <span class="featured-project-name">Anti-Money Laundering Detection Platform Model</span>
-                <span class="featured-project-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html" data-project-category="consulting">
-                <strong class="featured-project-title" data-i18n="heroPolice">Solution Consulting</strong>
-                <span class="featured-project-name">Police Academy Big Data Practical Training Platform</span>
-                <span class="featured-project-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
+          <section class="featured-work" aria-labelledby="featured-work-title">
+            <div class="featured-work-heading">
+              <h2 id="featured-work-title" data-i18n="featuredProjects">Three featured projects</h2>
+              <span class="featured-contribution-label" data-i18n="contributionLabel">My contribution</span>
+            </div>
+            <ul class="hero-projects">
+              <li>
+                <a aria-describedby="featured-hotelContribution" href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/" data-project-category="ml">
+                  <strong class="featured-project-title" data-i18n="heroHotel">Data Analysis</strong>
+                  <span class="featured-project-name">Hotel Booking Cancellation Prediction (Deep Learning)</span>
+                  <span class="featured-project-arrow" aria-hidden="true">→</span>
+                </a>
+                <p id="featured-hotelContribution" class="featured-contribution" data-i18n="hotelContribution">I compared 24 variants of eight algorithms and analysed false alarms and missed cancellations by hotel and market segment.</p>
+              </li>
+              <li>
+                <a aria-describedby="featured-rulesContribution" href="projects/aml/index.html" data-project-destination="projects/aml/index.html" data-project-category="aml">
+                  <strong class="featured-project-title" data-i18n="heroRules">AML</strong>
+                  <span class="featured-project-name">Anti-Money Laundering Detection Platform Model</span>
+                  <span class="featured-project-arrow" aria-hidden="true">→</span>
+                </a>
+                <p id="featured-rulesContribution" class="featured-contribution" data-i18n="rulesContribution">I selected five underground-banking models and used simulated transactions to show which rules triggered each account alert.</p>
+              </li>
+              <li>
+                <a aria-describedby="featured-academyContribution" href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html" data-project-category="consulting">
+                  <strong class="featured-project-title" data-i18n="heroPolice">Solution Consulting</strong>
+                  <span class="featured-project-name">Police Academy Big Data Practical Training Platform</span>
+                  <span class="featured-project-arrow" aria-hidden="true">→</span>
+                </a>
+                <p id="featured-academyContribution" class="featured-contribution" data-i18n="academyContribution">I independently designed five training modules and coordinated delivery of the platform, lab and supporting hardware.</p>
+              </li>
+            </ul>
+          </section>
           <div class="hero-actions">
             <a class="button-primary" href="#work"><span data-i18n="heroCta">Browse more projects by category below</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
         <div class="hero-art">
-          <div class="art-ring"></div>
-          <div class="art-core">
-            <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
-              <path d="M25 121L61 83L89 103L142 47" stroke="currentColor" stroke-width="3" />
-              <path d="M111 47H142V78" stroke="currentColor" stroke-width="3" />
-              <circle cx="25" cy="121" r="5" fill="#F18A6B" />
-              <circle cx="61" cy="83" r="5" fill="#5268E8" />
-              <circle cx="89" cy="103" r="5" fill="#D3F36B" />
-              <circle cx="142" cy="47" r="5" fill="#D3F36B" />
-              <path d="M28 142H151" stroke="rgba(255,255,255,.25)" />
-              <path d="M28 28V142" stroke="rgba(255,255,255,.25)" />
-            </svg>
-          </div>
-          <span class="art-sticker" aria-hidden="true">✳</span>
-          <div class="hero-signature">
-            <span data-i18n="signatureCaption">Make complex ideas clear.</span>
-            <strong><span data-i18n="signatureFirst">LOGAN</span><br id="signature-name-break" /><span data-i18n="signatureLast">JIANG</span><span class="signature-ending">.</span></strong>
+          <div class="hero-art-composition">
+            <div class="art-ring"></div>
+            <div class="art-core">
+              <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                <path d="M25 121L61 83L89 103L142 47" stroke="currentColor" stroke-width="3" />
+                <path d="M111 47H142V78" stroke="currentColor" stroke-width="3" />
+                <circle cx="25" cy="121" r="5" fill="#F18A6B" />
+                <circle cx="61" cy="83" r="5" fill="#5268E8" />
+                <circle cx="89" cy="103" r="5" fill="#D3F36B" />
+                <circle cx="142" cy="47" r="5" fill="#D3F36B" />
+                <path d="M28 142H151" stroke="rgba(255,255,255,.25)" />
+                <path d="M28 28V142" stroke="rgba(255,255,255,.25)" />
+              </svg>
+            </div>
+            <span class="art-sticker" aria-hidden="true">✳</span>
+            <div class="hero-signature">
+              <span data-i18n="signatureCaption">Make complex ideas clear.</span>
+              <strong><span data-i18n="signatureFirst">LOGAN</span><br id="signature-name-break" /><span data-i18n="signatureLast">JIANG</span><span class="signature-ending">.</span></strong>
+            </div>
           </div>
         </div>
       </section>
@@ -348,7 +359,10 @@
           heroField: "数据分析",
           heroRole: "和解决方案咨询",
           heroIntro: "我分析交易风险、预测业务结果，并把模型做成可交互的决策工具。",
-          featuredProjects: "代表项目",
+          featuredProjects: "三项代表作品",
+          hotelContribution: "我比较了 8 种算法的 24 个模型变体，并按酒店和客群分析误报与漏报。",
+          rulesContribution: "我选取五个地下钱庄监测模型，用模拟交易展示如何从账户预警追溯到触发规则。",
+          academyContribution: "我独立设计了五个实训模块，并统筹平台、实验室及配套硬件的交付。",
           heroHotel: "数据分析",
           heroRules: "AML",
           heroPolice: "解决方案咨询",
@@ -408,7 +422,10 @@
           heroField: "Data Analysis",
           heroRole: " & Solution Consulting",
           heroIntro: "I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.",
-          featuredProjects: "Featured projects",
+          featuredProjects: "Three featured projects",
+          hotelContribution: "I compared 24 variants of eight algorithms and analysed false alarms and missed cancellations by hotel and market segment.",
+          rulesContribution: "I selected five underground-banking models and used simulated transactions to show which rules triggered each account alert.",
+          academyContribution: "I independently designed five training modules and coordinated delivery of the platform, lab and supporting hardware.",
           heroHotel: "Data Analysis",
           heroRules: "AML",
           heroPolice: "Solution Consulting",
@@ -468,7 +485,10 @@
           heroField: "Analyse de données",
           heroRole: " et conseil en solutions",
           heroIntro: "J’analyse les risques liés aux transactions, je prévois les résultats de l’activité et je crée des outils interactifs d’aide à la décision à partir de ces modèles.",
-          featuredProjects: "Projets à découvrir",
+          featuredProjects: "Trois projets phares",
+          hotelContribution: "J’ai comparé 24 variantes de huit algorithmes et analysé les fausses alertes et les annulations manquées par hôtel et par segment de clientèle.",
+          rulesContribution: "J’ai retenu cinq modèles de détection des banques clandestines et utilisé des transactions simulées pour expliquer les règles à l’origine de chaque alerte.",
+          academyContribution: "J’ai conçu cinq modules de formation en autonomie et coordonné la livraison de la plateforme, du laboratoire et du matériel.",
           heroHotel: "Analyse de données",
           heroRules: "AML",
           heroPolice: "Conseil en solutions",
