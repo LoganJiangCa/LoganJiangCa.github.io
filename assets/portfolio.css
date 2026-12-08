@@ -310,7 +310,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 3
 @media (max-width: 1050px) {
   .shell { width: calc(100% - 56px); }
   .hero { column-gap: 24px; row-gap: 40px; padding-block: 64px; }
-  .hero-art { min-height: 360px; }
+  .hero-art { min-height: 360px; grid-template-columns: minmax(0, 1fr); }
   .hero-art::before { max-width: 86%; }
   .art-ring { width: 310px; }
   .hero-signature strong { font-size: 4rem; }
