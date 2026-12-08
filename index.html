@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261207-equal-gallery" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261207-category-slide" />
   </head>
   <body>
     <header class="topbar">
@@ -122,49 +122,51 @@
             </button>
           </div>
 
-          <div id="category-detail" class="detail-wrap reveal" data-tone="ml">
-            <div class="detail-copy" aria-live="polite" aria-atomic="true">
-              <span class="micro-label" id="detail-kicker">FIELD 01 / DATA ANALYSIS / ML</span>
-              <h3 id="detail-title">Data Analysis &amp; Machine Learning</h3>
-              <p id="detail-description">A rigorous workflow from data exploration and feature engineering to model development, evaluation, and interpretation.</p>
-            </div>
-            <div id="project-card-window" class="project-card-window" role="region" aria-roledescription="carousel" aria-label="Project gallery. Use the left and right arrow keys to browse" data-i18n-aria-label="projectGallery" tabindex="0">
-              <div id="project-card-track" class="project-card-track"></div>
-              <div class="project-size-cards" aria-hidden="true" inert></div>
-            </div>
-            <div class="detail-controls">
-              <button
-                id="previous-project"
-                class="carousel-button"
-                type="button"
-                aria-label="Previous project card"
-                data-i18n-aria-label="previousProject"
-              >
-                <span aria-hidden="true">←</span>
-              </button>
-              <div class="carousel-position">
-                <span id="carousel-current" aria-hidden="true">01</span>
-                <div id="carousel-track" class="carousel-track" role="group" aria-label="Choose a project" data-i18n-aria-label="chooseProject"></div>
-                <span id="carousel-total" aria-hidden="true">02</span>
-                <span id="carousel-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+          <div class="category-stage reveal">
+            <div id="category-detail" class="detail-wrap" data-tone="ml">
+              <div class="detail-copy" aria-live="polite" aria-atomic="true">
+                <span class="micro-label" id="detail-kicker">FIELD 01 / DATA ANALYSIS / ML</span>
+                <h3 id="detail-title">Data Analysis &amp; Machine Learning</h3>
+                <p id="detail-description">A rigorous workflow from data exploration and feature engineering to model development, evaluation, and interpretation.</p>
               </div>
-              <button
-                id="next-project"
-                class="carousel-button"
-                type="button"
-                aria-label="Next project card"
-                data-i18n-aria-label="nextProject"
-              >
-                <span aria-hidden="true">→</span>
-              </button>
+              <div id="project-card-window" class="project-card-window" role="region" aria-roledescription="carousel" aria-label="Project gallery. Use the left and right arrow keys to browse" data-i18n-aria-label="projectGallery" tabindex="0">
+                <div id="project-card-track" class="project-card-track"></div>
+                <div class="project-size-cards" aria-hidden="true" inert></div>
+              </div>
+              <div class="detail-controls">
+                <button
+                  id="previous-project"
+                  class="carousel-button"
+                  type="button"
+                  aria-label="Previous project card"
+                  data-i18n-aria-label="previousProject"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <div class="carousel-position">
+                  <span id="carousel-current" aria-hidden="true">01</span>
+                  <div id="carousel-track" class="carousel-track" role="group" aria-label="Choose a project" data-i18n-aria-label="chooseProject"></div>
+                  <span id="carousel-total" aria-hidden="true">02</span>
+                  <span id="carousel-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+                </div>
+                <button
+                  id="next-project"
+                  class="carousel-button"
+                  type="button"
+                  aria-label="Next project card"
+                  data-i18n-aria-label="nextProject"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div id="project-detail" class="project-detail" aria-live="polite" aria-atomic="true">
+                <span id="project-detail-label" class="micro-label" data-i18n="projectDetailLabel">About this project</span>
+                <h4 id="project-detail-title">Pharmacy Transaction Revenue Prediction (Machine Learning)</h4>
+                <p id="project-detail-description">Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.</p>
+                <ul id="project-contributions" class="project-contributions" hidden></ul>
+              </div>
+              <div class="project-size-copy" aria-hidden="true" inert></div>
             </div>
-            <div id="project-detail" class="project-detail" aria-live="polite" aria-atomic="true">
-              <span id="project-detail-label" class="micro-label" data-i18n="projectDetailLabel">About this project</span>
-              <h4 id="project-detail-title">Pharmacy Transaction Revenue Prediction (Machine Learning)</h4>
-              <p id="project-detail-description">Using 62,139 pharmacy sales transactions, predict revenue per transaction from store size, pharmacy type, standard product cost, list price and quantity sold, assuming quantity is already known. Compare linear regression with random forest and evaluate performance on training and test sets. View the original English notebook, charts and results.</p>
-              <ul id="project-contributions" class="project-contributions" hidden></ul>
-            </div>
-            <div class="project-size-copy" aria-hidden="true" inert></div>
           </div>
         </div>
       </section>
@@ -283,6 +285,7 @@
     <script>
       const cards = document.querySelectorAll(".portfolio-card");
       const detail = document.querySelector("#category-detail");
+      const categoryStage = detail.parentElement;
       const detailCopy = detail.querySelector(".detail-copy");
       const projectDetail = document.querySelector("#project-detail");
       const projectCardWindow = document.querySelector("#project-card-window");
@@ -652,7 +655,9 @@
       };
 
       let currentLanguage = "en";
-      let currentCategory = cards[0].dataset.category;
+      const categoryOrder = Array.from(cards, (card) => card.dataset.category);
+      let currentCategory = categoryOrder[0];
+      let selectedCategory = currentCategory;
       let currentProject = 0;
       let carouselPosition = 1;
       let isSliding = false;
@@ -660,7 +665,7 @@
       let slideAnimation;
       let settleTimer;
       let queuedFrame = null;
-      let categoryAnimations = [];
+      let categoryTransition = null;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const languageButtons = document.querySelectorAll(".language-switch button");
       const carouselAnnouncement = document.querySelector("#carousel-announcement");
@@ -775,7 +780,7 @@
         detail.querySelector(".project-size-copy").replaceChildren(panels);
       }
 
-      function renderCategory(animate = false) {
+      function renderCategory() {
         const category = categories[currentCategory];
         if (!category) return;
         clearTimeout(settleTimer);
@@ -784,12 +789,9 @@
         cancelSlideAnimation();
         isSliding = false;
         pendingSteps.length = 0;
-        categoryAnimations.forEach((animation) => animation.cancel());
-        categoryAnimations = [];
 
         cards.forEach((card) => {
           const item = categories[card.dataset.category];
-          card.setAttribute("aria-pressed", String(card.dataset.category === currentCategory));
           card.querySelector("[data-category-title]").textContent = item.title[currentLanguage];
           card.querySelector("[data-category-label]").textContent = item.cardLabel[currentLanguage];
         });
@@ -820,14 +822,60 @@
         carouselPosition = currentProject + 1;
         positionTrack(true);
         syncCarousel();
-        if (animate && !reducedMotion.matches && typeof projectCardWindow.animate === "function") {
-          categoryAnimations = [detailCopy, projectCardWindow, projectDetail, detail.querySelector(".detail-controls")].map((element, index) =>
-            element.animate(
-              [{ opacity: .15, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
-              { duration: 460, delay: index * 45, easing: "cubic-bezier(.22,.72,.16,1)", fill: "backwards" }
-            )
-          );
+      }
+
+      function clearCategoryTransition() {
+        if (!categoryTransition) return;
+        const { enter, exit, outgoing } = categoryTransition;
+        categoryTransition = null;
+        enter.onfinish = null;
+        enter.cancel();
+        exit.cancel();
+        outgoing.remove();
+      }
+
+      function changeCategory() {
+        if (categoryTransition) {
+          // Finish the current movement smoothly, then go straight to the latest selection.
+          categoryTransition.enter.playbackRate = 3;
+          categoryTransition.exit.playbackRate = 3;
+          return;
         }
+        if (currentCategory === selectedCategory) return;
+
+        const direction = Math.sign(categoryOrder.indexOf(selectedCategory) - categoryOrder.indexOf(currentCategory));
+        let outgoing;
+        if (!reducedMotion.matches && typeof detail.animate === "function") {
+          outgoing = detail.cloneNode(true);
+          outgoing.removeAttribute("id");
+          outgoing.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+          outgoing.classList.add("category-outgoing");
+          outgoing.setAttribute("aria-hidden", "true");
+          outgoing.inert = true;
+          // The inner carousel may still be moving when the visitor selects another field.
+          if (isSliding) {
+            outgoing.querySelector(".project-card-track").style.transform = getComputedStyle(projectCardTrack).transform;
+          }
+          categoryStage.append(outgoing);
+        }
+
+        currentCategory = selectedCategory;
+        currentProject = 0;
+        renderCategory();
+        if (!outgoing) return;
+
+        const timing = { duration: 480, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "both" };
+        const enter = detail.animate([
+          { transform: `translateX(${direction * 100}%)` }, { transform: "translateX(0)" }
+        ], timing);
+        const exit = outgoing.animate([
+          { transform: "translateX(0)" }, { transform: `translateX(${-direction * 100}%)` }
+        ], timing);
+        categoryTransition = { enter, exit, outgoing };
+        enter.onfinish = () => {
+          clearCategoryTransition();
+          changeCategory();
+        };
       }
 
       function syncCarousel() {
@@ -937,6 +985,11 @@
       function setLanguage(language) {
         if (!languages[language]) return;
 
+        clearCategoryTransition();
+        if (currentCategory !== selectedCategory) {
+          currentCategory = selectedCategory;
+          currentProject = 0;
+        }
         currentLanguage = language;
         const topics = categories[currentCategory].topics[language];
         currentProject = Math.min(currentProject, topics.length - 1);
@@ -976,11 +1029,19 @@
 
       cards.forEach((card) => {
         card.addEventListener("click", () => {
-          if (currentCategory === card.dataset.category) return;
-          currentCategory = card.dataset.category;
-          currentProject = 0;
-          renderCategory(true);
+          if (selectedCategory === card.dataset.category) return;
+          selectedCategory = card.dataset.category;
+          cards.forEach((button) => button.setAttribute("aria-pressed", String(button === card)));
+          categoryStage.classList.add("is-visible");
+          changeCategory();
         });
+      });
+
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) {
+          clearCategoryTransition();
+          changeCategory();
+        }
       });
 
       document.querySelector("#previous-project").addEventListener("click", () => {
