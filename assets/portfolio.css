@@ -209,14 +209,35 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
   0%, 14%, 36%, 64%, 86%, 100% { max-width: var(--side-limit, 30.5%); }
   25%, 75% { max-width: min(51%, 13rem); }
 }
+@font-face {
+  font-family: "Orbit Rounded";
+  src: url("fonts/satellite-latin.woff2") format("woff2");
+  font-weight: 550;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F;
+}
+@font-face {
+  font-family: "Orbit Rounded";
+  src: url("fonts/satellite-han.woff2") format("woff2");
+  font-weight: 550;
+  font-display: swap;
+  unicode-range: U+3400-9FFF;
+}
+
 .satellite-label {
   position: relative; display: block; padding: .43em .46em .36em;
-  border: 1px solid color-mix(in srgb, var(--track) 60%, #fff); border-radius: 1em;
+  border: 1px solid color-mix(in srgb, var(--track) 60%, #fff); border-radius: 1.45em;
   background: #fffefb; color: #283b46; box-shadow: 0 2px 5px #2638580b;
-  font-size: clamp(.77rem, 3.55cqi, .91rem); line-height: 1.18;
+  font-family: "Orbit Rounded", ui-rounded, var(--sans); font-weight: 550;
+  font-size: clamp(.81rem, 3.8cqi, .97rem); line-height: 1.18;
   text-align: center; text-wrap: balance; hyphens: auto; overflow-wrap: anywhere;
 }
-.profile-focus .satellite-label { font-size: clamp(.77rem, 3.4cqi, .84rem); padding-inline: .22em; }
+.profile-focus .satellite-label { font-size: clamp(.81rem, 3.62cqi, .9rem); padding-inline: .22em; }
+/* Keep full words readable when a long label travels along the side of its orbit. */
+.profile-orbit li:lang(fr), .profile-specialisms li:lang(en) { min-width: min-content; }
+.satellite-label:lang(fr), .profile-specialisms .satellite-label:lang(en) { overflow-wrap: normal; hyphens: manual; }
+.satellite-label:lang(fr) { letter-spacing: -.015em; }
+.profile-specialisms .satellite-label:is(:lang(en), :lang(fr)) { border-radius: 1.23em; }
 .satellite-label::before {
   content: ""; position: absolute; left: calc(50% - 5px); top: -7px; width: 10px; height: 10px;
   border-radius: 50%; background: radial-gradient(circle at 29% 24%, #eff8ff, var(--moon) 65%);
