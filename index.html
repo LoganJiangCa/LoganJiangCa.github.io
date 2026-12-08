@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#fffaf2" />
     <title>Logan Jiang — Selected Work</title>
-    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-consulting-title" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=20261208-project-links" />
   </head>
   <body>
     <header class="topbar">
@@ -39,11 +39,14 @@
         <div class="hero-copy" id="profile">
           <p class="eyebrow" id="profile-title" data-i18n="profileRole">Big Data &amp; AI Solution Consulting</p>
           <h1 id="hero-title"><span class="headline-accent" data-i18n="heroField">Data Analysis</span><span data-i18n="heroRole"> &amp; Solution Consulting</span></h1>
-          <p class="hero-intro" data-i18n="heroIntro">I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.</p>
+          <p class="hero-intro">
+            <span class="copy-full" data-i18n="heroIntro">I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.</span>
+            <span class="copy-compact" lang="zh-CN">分析交易风险，用预测模型辅助决策。</span>
+          </p>
           <ul class="hero-projects" aria-label="Featured projects" data-i18n-aria-label="featuredProjects">
-            <li><a href="projects/aml/index.html" data-project-destination="projects/aml/index.html"><span data-i18n="heroRules">Explore AML rules</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/"><span data-i18n="heroHotel">Predict hotel cancellations</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html"><span data-i18n="heroPolice">View the police academy case</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/hotel-booking/" data-project-destination="projects/hotel-booking/" aria-label="Data Analysis — Hotel Booking Cancellation Prediction (Deep Learning)" data-i18n-aria-label="heroHotelLink"><span data-i18n="heroHotel">Data Analysis</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/aml/index.html" data-project-destination="projects/aml/index.html" aria-label="AML — Anti-Money Laundering Detection Platform Model" data-i18n-aria-label="heroRulesLink"><span data-i18n="heroRules">AML</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="projects/police-academy/index.html" data-project-destination="projects/police-academy/index.html" aria-label="Solution Consulting — Police Academy Big Data Practical Training Platform" data-i18n-aria-label="heroPoliceLink"><span data-i18n="heroPolice">Solution Consulting</span><span aria-hidden="true">→</span></a></li>
           </ul>
           <div class="hero-actions">
             <a class="button-primary" href="#work"><span data-i18n="heroCta">Explore the work</span> <span aria-hidden="true">↓</span></a>
@@ -78,7 +81,10 @@
           <div>
             <h2 id="work-title"><span data-i18n="workTitle">Portfolio</span><span aria-hidden="true">.</span></h2>
           </div>
-          <p data-i18n="workIntro">Select a category card below to browse and explore the projects directly.</p>
+          <p class="work-intro">
+            <span class="copy-full" data-i18n="workIntro">Select a category card below to browse and explore the projects directly.</span>
+            <span class="copy-compact" lang="en">Browse projects by category.</span>
+          </p>
         </div>
 
         <div class="portfolio-layout">
@@ -326,9 +332,12 @@
           heroRole: "和解决方案咨询",
           heroIntro: "我分析交易风险、预测业务结果，并把模型做成可交互的决策工具。",
           featuredProjects: "代表项目",
-          heroRules: "查看反洗钱规则",
-          heroHotel: "试算酒店取消概率",
-          heroPolice: "查看警校平台交付案例",
+          heroHotel: "数据分析",
+          heroHotelLink: "数据分析 — 酒店预订取消预测（深度学习）",
+          heroRules: "反洗钱",
+          heroRulesLink: "反洗钱 — 反洗钱检测平台模型",
+          heroPolice: "解决方案咨询",
+          heroPoliceLink: "解决方案咨询 — 警校大数据实战训练平台",
           heroCta: "探索作品集",
           heroAbout: "了解这个作品集",
           signatureCaption: "让复杂问题变得清晰。",
@@ -387,9 +396,12 @@
           heroRole: " & Solution Consulting",
           heroIntro: "I analyze transaction risk, predict business outcomes, and turn models into interactive decision tools.",
           featuredProjects: "Featured projects",
-          heroRules: "Explore AML rules",
-          heroHotel: "Predict hotel cancellations",
-          heroPolice: "View the police academy case",
+          heroHotel: "Data Analysis",
+          heroHotelLink: "Data Analysis — Hotel Booking Cancellation Prediction (Deep Learning)",
+          heroRules: "AML",
+          heroRulesLink: "AML — Anti-Money Laundering Detection Platform Model",
+          heroPolice: "Solution Consulting",
+          heroPoliceLink: "Solution Consulting — Police Academy Big Data Practical Training Platform",
           heroCta: "Explore the work",
           heroAbout: "About this portfolio",
           signatureCaption: "Make complex ideas clear.",
@@ -448,9 +460,12 @@
           heroRole: " et conseil en solutions",
           heroIntro: "J’analyse les risques liés aux transactions, je prévois les résultats de l’activité et je crée des outils interactifs d’aide à la décision à partir de ces modèles.",
           featuredProjects: "Projets à découvrir",
-          heroRules: "Consulter les règles LBC",
-          heroHotel: "Prédire les annulations à l’hôtel",
-          heroPolice: "Voir le projet de l’école de police",
+          heroHotel: "Analyse de données",
+          heroHotelLink: "Analyse de données — Prédiction des annulations de réservations hôtelières (apprentissage profond)",
+          heroRules: "LBC / AML",
+          heroRulesLink: "LBC / AML — Modèle de plateforme de détection LBC",
+          heroPolice: "Conseil en solutions",
+          heroPoliceLink: "Conseil en solutions — Plateforme de formation pratique au big data pour une école de police",
           heroCta: "Découvrir les projets",
           heroAbout: "À propos du portfolio",
           signatureCaption: "Des données, des idées claires.",
