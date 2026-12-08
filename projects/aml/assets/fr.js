@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const text={
+    "Open workspace":"Ouvrir l’espace d’analyse","Sub-rules per model":"Sous-règles par modèle",
     "ABOUT THIS PROJECT":"À PROPOS DE CE PROJET",
     "Skip to the analysis workspace":"Aller à l’espace d’analyse",
     "AML Detection Platform Model":"Modèle de plateforme de détection LBC",

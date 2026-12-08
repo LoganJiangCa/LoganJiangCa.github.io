@@ -160,7 +160,39 @@
     I.apply();
   }
 
+  function renderReferenceChart() {
+    const chart = $('reference-chart');
+    const rows = config.models.map(model => ({
+      id: model.id,
+      count: model.groups.reduce((total, group) => total + group.rules.length, 0)
+    }));
+    const columns = Math.max(1, ...rows.map(row => row.count));
+    chart.style.setProperty('--columns', columns);
+    chart.innerHTML = rows.map(({id, count}) => {
+      const cells = '<i></i>'.repeat(count) + '<i class="unused"></i>'.repeat(columns - count);
+      return `<li><span>${esc(id)}</span><span class="rule-cells" aria-hidden="true">${cells}</span><b>${count}</b></li>`;
+    }).join('');
+  }
+
   function bind(){
+    renderReferenceChart();
+    const compactSettings = window.matchMedia('(max-width: 650px)');
+    const settingsToggle = $('settings-toggle');
+    const settingsBody = $('settings-body');
+    let mobileSettingsOpen = false;
+    function syncSettings() {
+      const open = !compactSettings.matches || mobileSettingsOpen;
+      settingsToggle.hidden = !compactSettings.matches;
+      settingsToggle.setAttribute('aria-expanded', String(open));
+      if (!open && settingsBody.contains(document.activeElement)) settingsToggle.focus();
+      settingsBody.hidden = !open;
+    }
+    settingsToggle.addEventListener('click', () => {
+      mobileSettingsOpen = !mobileSettingsOpen;
+      syncSettings();
+    });
+    compactSettings.addEventListener('change', syncSettings);
+    syncSettings();
     $('model-checkboxes').innerHTML=config.models.map(m=>`<label><input type="checkbox" value="${m.id}" checked><span data-model-label="${m.id}">${shortNames[m.id]}</span><small>${m.id}</small></label>`).join("");
     $('analysis-form').addEventListener("submit",e=>{e.preventDefault();runAnalysis();});$('analysis-form').addEventListener("change",dirty);
     $('demo-button').addEventListener("click",loadDemo);$('import-button').addEventListener("click",()=>openDialog("import-dialog"));$('dictionary-button').addEventListener("click",()=>{openDialog("import-dialog");$('import-dictionary').parentElement.open=true;});

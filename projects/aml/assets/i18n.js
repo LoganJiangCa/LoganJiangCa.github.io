@@ -4,6 +4,7 @@
   const B=root.AML_BUNDLE,A=root.AML,E=B.display_en,F=root.AML_FR;
   let language="en";
   const labels={
+    "进入分析工作台":"Open workspace","各模型的子规则数":"Sub-rules per model",
     "固定种子 · 9个账户":"Fixed seed · 9 accounts",
     "跳转到分析工作台":"Skip to the analysis workspace","反洗钱检测平台模型":"AML Detection Platform Model","交易规则实验室":"Transaction Rule Lab","分析工作台":"Workspace","项目说明":"About","浏览器本地运行":"Runs in your browser","MODEL REFERENCE / 只读档案":"MODEL REFERENCE / READ ONLY","LOCAL DATA / 本地文件":"LOCAL DATA / LOCAL FILES",
     "业务规则评分 · 可解释的交易监测":"BUSINESS RULES · EXPLAINABLE MONITORING","让异常交易，":"Follow the flow.","有据可查。":"Find the signals.",
