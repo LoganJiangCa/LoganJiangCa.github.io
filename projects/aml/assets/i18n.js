@@ -99,5 +99,6 @@
   function setLanguage(value){if(!['en','fr','zh'].includes(value))return;const changed=value!==language;language=value;document.documentElement.lang=value==='zh'?'zh-CN':value;document.title=choose('反洗钱检测平台模型',"AML Detection Platform Model");const select=document.getElementById('language-select');if(select){select.value=value;select.setAttribute('aria-label',choose('界面语言','Interface language'));}if(changed)document.dispatchEvent(new CustomEvent('aml-language-change'));apply();}
   const localized=fn=>(...args)=>{const value=fn(...args);return language==='fr'?F.translate(value):value;};
   root.AML_I18N=Object.freeze({get language(){return language;},t,choose,modelName,message:localized(message),money,level:localized(level),conclusion:localized(conclusion),action:localized(action),signal:localized(signal),apply,setLanguage});
-  setLanguage('en');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  setLanguage(['en','fr','zh'].includes(requestedLanguage) ? requestedLanguage : 'en');
 })(window);

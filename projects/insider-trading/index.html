@@ -538,5 +538,6 @@ function changeLanguage(key,remember=false){
   try{localStorage.setItem('qh-aml-language',key);}catch{}
  }
 }
-changeLanguage('en');
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+changeLanguage(langKeys.includes(requestedLanguage) ? requestedLanguage : 'en');
 </script></body></html>

@@ -138,7 +138,9 @@
     'use strict';
     const $ = id => document.getElementById(id);
     const UI_LANGUAGE_KEY='stockToolLanguageV1';
-    let uiLang='en',translating=false;
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let uiLang = ['en','fr','zh'].includes(requestedLanguage) ? requestedLanguage : 'en';
+    let translating = false;
     const localeForLanguage=()=>({en:'en-US',fr:'fr-CA',zh:'zh-CN'}[uiLang]);
     const originalText=new WeakMap(),originalAttributes=new WeakMap();
     const enReplacements=[

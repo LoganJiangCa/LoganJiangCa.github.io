@@ -339,5 +339,6 @@ async function loadSample() {
   }
 }
 
-applyLanguage(lang);
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+applyLanguage(Object.hasOwn(locales, requestedLanguage) ? requestedLanguage : lang);
 await loadSample();
